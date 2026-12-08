@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1050" viewBox="0 0 840 1050" fill="none">
-  <rect width="840" height="1050" fill="#141416"/>
-  <rect x="32" y="32" width="776" height="986" stroke="#3F3F46" stroke-width="1"/>
-  <line x1="32" y1="950" x2="808" y2="950" stroke="#3F3F46" stroke-width="1"/>
-  <rect x="330" y="120" width="180" height="680" stroke="#E4E4E7" stroke-width="1.5"/><line x1="420" y1="120" x2="420" y2="800" stroke="#71717A" stroke-width="1" stroke-dasharray="4 6"/><rect x="150" y="220" width="540" height="580" stroke="#52525B" stroke-width="1"/>
-  <text x="56" y="995" fill="#F3F1ED" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="2">SET-DESIGN / EURYDICE ELEVATION (840x1050)</text>
-</svg>

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" fill="none">
-  <rect width="900" height="675" fill="#18181B"/>
-  <rect x="32" y="32" width="836" height="611" stroke="#3F3F46" stroke-width="1"/>
-  <line x1="32" y1="540" x2="868" y2="540" stroke="#3F3F46" stroke-width="1"/>
-  <circle cx="450" cy="286" r="148" stroke="#E4E4E7" stroke-width="1.5"/>
-  <line x1="180" y1="286" x2="720" y2="286" stroke="#71717A" stroke-width="1" stroke-dasharray="4 6"/>
-  <text x="56" y="592" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2">SET-DESIGN / PLATE 00 — COVER (900x675)</text>
-</svg>

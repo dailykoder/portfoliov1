@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1125" viewBox="0 0 1800 1125" fill="none">
-  <rect width="1800" height="1125" fill="#18181B"/>
-  <rect x="48" y="48" width="1704" height="1029" stroke="#52525B" stroke-width="1.5"/>
-  <path d="M160 640 C 440 240, 800 840, 1140 360 S 1520 520, 1640 300" stroke="#F4F4F5" stroke-width="3" fill="none"/>
-  <text x="80" y="1020" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" letter-spacing="3">ACOUSTIC OPTICS / WAVEFORM CAPTURE (1800x1125)</text>
-</svg>

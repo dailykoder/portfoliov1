@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
-  <rect width="800" height="1000" fill="#141416"/>
-  <rect x="32" y="32" width="736" height="936" stroke="#3F3F46" stroke-width="1"/>
-  <line x1="32" y1="900" x2="768" y2="900" stroke="#3F3F46" stroke-width="1"/>
-  <rect x="180" y="140" width="440" height="620" stroke="#E4E4E7" stroke-width="1.5"/><line x1="180" y1="440" x2="620" y2="440" stroke="#E4E4E7" stroke-width="1.5"/><path d="M520 140 C580 260 460 360 520 440 C580 540 460 640 520 760" stroke="#A1A1AA" stroke-width="1.5"/>
-  <text x="56" y="945" fill="#F3F1ED" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="2">SCALE-MODEL / STREETCAR 1/4 IN (800x1000)</text>
-</svg>
