@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Resume — Gina Kim"
+  description="Resume and CV for Gina Kim, Scenic Designer based in Orange County, California."
+  bodyClass="bg-[#0b0b0c] text-[#f3f1ed]"
+>
+  <main class="resume-page mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16">
+    <div class="resume-actions mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#f3f1ed]/15 pb-6 print:hidden">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">Curriculum Vitae</p>
+        <h1 class="display-condensed mt-1 text-3xl font-semibold tracking-tight text-[#f3f1ed] md:text-4xl">
+          Resume
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="https://ginakimdesign.com/GKResume.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-none border border-[#f3f1ed]/25 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed]"
+        >
+          Download Resume
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="rounded-none border border-[#f3f1ed] bg-[#f3f1ed] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#0b0b0c] transition-opacity hover:opacity-85"
+        >
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+
+    <article class="resume-sheet space-y-8 border border-[#f3f1ed]/15 p-6 md:p-10 print:space-y-4 print:border-0 print:p-0">
+      <header class="border-b border-[#f3f1ed]/15 pb-6 print:pb-3">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
+          <div>
+            <h2 class="display-condensed text-3xl font-semibold tracking-tight md:text-4xl print:text-2xl">
+              Gina Kim
+            </h2>
+            <p class="mt-1 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
+              Scenic Designer
+            </p>
+          </div>
+          <p class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70">
+            P: (619) 405-9195 &middot; E: designergkim@gmail.com &middot; Orange County, CA
+          </p>
+        </div>
+
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-[#f3f1ed]/80 print:mt-2 print:text-xs">
+          Versatile and bilingual designer with experience managing advertisement campaigns and
+          special events. Possesses extensive knowledge of space planning, model making, drafting,
+          and computer rendering. Skilled with programs in SketchUp, VectorWorks, Adobe Creative
+          Suite, Microsoft Office Suite, and Google Suite. Passionate about set design, production
+          design, graphic design, visual design, and marketing.
+        </p>
+      </header>
+
+      <section aria-labelledby="exp-heading" class="space-y-5 print:space-y-2.5">
+        <h3
+          id="exp-heading"
+          class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55"
+        >
+          Work Experience
+        </h3>
+
+        <div class="space-y-5 print:space-y-2.5">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 class="font-semibold">
+                Graduate Assistant — California State University, Fullerton
+              </h4>
+              <span class="font-mono text-xs text-[#f3f1ed]/60">
+                SEP 2024 – PRESENT &middot; Fullerton, CA
+              </span>
+            </div>
+            <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm text-[#f3f1ed]/80 print:mt-1 print:text-xs">
+              <li>
+                Provide mentorship and training to undergraduate assistants, collaborating with the
+                professor to foster skill development in scenic design and construction techniques.
+              </li>
+              <li>Instruct in research, rendering, design software, and model building.</li>
+              <li>Plan lessons on various topics, i.e. Photoshop, SketchUp.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 class="font-semibold">
+                Scenic Design Assistant — California State University, Fullerton
+              </h4>
+              <span class="font-mono text-xs text-[#f3f1ed]/60">
+                SEP 2024 – MAY 2025 &middot; Fullerton, CA
+              </span>
+            </div>
+            <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm text-[#f3f1ed]/80 print:mt-1 print:text-xs">
+              <li>
+                Maintained clear communication with the design and technical teams, participating in
+                weekly production meetings to address adjustments and solve design challenges.
+              </li>
+              <li>
+                Researched period styles, materials, and visual references to ensure historical and
+                thematic accuracy in scenic designs.
+              </li>
+              <li>Collaborated with designer to develop floor plans and 3D models.</li>
+              <li>
+                Supported the fabrication and construction of scenic elements, working with the
+                technical director and build crew to execute the designer's vision.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 class="font-semibold">
+                Digital Marketing Specialist — H-Mart Companies Inc.
+              </h4>
+              <span class="font-mono text-xs text-[#f3f1ed]/60">
+                JUN 2017 – JUN 2018 &middot; Lyndhurst, NJ
+              </span>
+            </div>
+            <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm text-[#f3f1ed]/80 print:mt-1 print:text-xs">
+              <li>
+                Developed and implemented a new online marketing strategy to increase sales and brand
+                awareness; increased reach by an average of 40% within one year (Click-Through-Rate
+                averaged 1.8%).
+              </li>
+              <li>
+                Designed, executed, and measured digital advertising campaigns; collaborated with
+                internal teams to plan, promote, and implement special events; built and maintained
+                social media presence.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid gap-8 border-t border-[#f3f1ed]/15 pt-6 md:grid-cols-2 print:gap-4 print:pt-3">
+        <section aria-labelledby="edu-heading" class="space-y-3 print:space-y-1.5">
+          <h3
+            id="edu-heading"
+            class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55"
+          >
+            Education
+          </h3>
+          <div class="space-y-2.5 text-sm print:space-y-1.5 print:text-xs">
+            <div>
+              <p class="font-semibold">
+                Master of Fine Arts — Theatre Arts (Design &amp; Technical Production)
+              </p>
+              <p class="text-[#f3f1ed]/75">
+                California State University, Fullerton &middot; Sep 2024 – Present (Jun 2027)
+              </p>
+            </div>
+            <div>
+              <p class="font-semibold">Associate of Arts — Visual Communications</p>
+              <p class="text-[#f3f1ed]/75">
+                Fashion Institute of Design &amp; Merchandising &middot; Jul 2020 – Sep 2021 &middot;
+                GPA 3.99
+              </p>
+              <p class="text-xs text-[#f3f1ed]/60">
+                President's Honor Roll (2020–2021) &middot; Visual Communications Award (2021)
+              </p>
+            </div>
+            <div>
+              <p class="font-semibold">
+                Bachelor of Arts — Economics &amp; Administrative Studies (Marketing Emphasis)
+              </p>
+              <p class="text-[#f3f1ed]/75">
+                University of California, Riverside &middot; Sep 2013 – Jun 2017
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="space-y-5 print:space-y-2.5">
+          <section aria-labelledby="vol-heading" class="space-y-2 print:space-y-1">
+            <h3
+              id="vol-heading"
+              class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55"
+            >
+              Volunteer Experience
+            </h3>
+            <div class="space-y-2 text-sm print:space-y-1 print:text-xs">
+              <div>
+                <p class="font-semibold">Show Volunteer, "The 39 Steps" — Scripps Ranch Theatre</p>
+                <p class="text-[#f3f1ed]/70">AUG 2023 – SEP 2023 &middot; San Diego, CA</p>
+              </div>
+              <div>
+                <p class="font-semibold">
+                  Member, Friend of the SDSA — Set Decorators Society of America
+                </p>
+                <p class="text-[#f3f1ed]/70">
+                  OCT 2021 – PRESENT &middot; Los Angeles, CA (50+ member networking events)
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="skills-heading" class="space-y-2 print:space-y-1">
+            <h3
+              id="skills-heading"
+              class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55"
+            >
+              Skills &amp; Languages
+            </h3>
+            <p class="text-sm leading-relaxed text-[#f3f1ed]/80 print:text-xs">
+              Drafting/3D Rendering, Model Making, Space Planning, SketchUp, VectorWorks, Adobe
+              Creative Suite, Visual Design, Marketing &middot; Languages: English, Korean
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <style>
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in;
+      }
+
+      :global(html),
+      :global(body) {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+
+      :global(header),
+      :global(footer) {
+        display: none !important;
+      }
+
+      .resume-sheet,
+      .resume-sheet * {
+        color: #111111 !important;
+        border-color: #d4d4d8 !important;
+      }
+    }
+  </style>
+</BaseLayout>

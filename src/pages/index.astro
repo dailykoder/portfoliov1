@@ -1,0 +1,433 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatCategoryLabel,
+  getCategoriesFromProjects,
+} from '../lib/projects';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const categories = getCategoriesFromProjects(projects);
+const totalFormatted = String(projects.length).padStart(2, '0');
+
+const categoryTabs = [
+  { id: 'all', label: 'All', href: '/#work' },
+  ...categories.map((cat) => ({
+    id: cat.id,
+    label: cat.label,
+    href: `/?category=${encodeURIComponent(cat.id)}#work`,
+  })),
+];
+
+const featuredProject = projects.find((p) => p.data.featured) ?? projects[0];
+const featuredVenue =
+  featuredProject?.data.role ??
+  (featuredProject ? formatCategoryLabel(featuredProject.data.category) : '');
+const featuredYear = featuredProject?.data.date.slice(0, 4) ?? '';
+
+const credits = [
+  {
+    label: 'Disciplines',
+    value: 'Set Design, Visual Concepts, Creative Direction',
+  },
+  { label: 'Based', value: 'Orange County, California' },
+  {
+    label: 'Education',
+    value: 'MFA Theatre Arts, CSU Fullerton · AA Visual Communications, FIDM · BA Economics, UC Riverside',
+  },
+  { label: 'Tools', value: 'VectorWorks, SketchUp, Adobe Creative Suite' },
+];
+---
+
+<BaseLayout
+  title="Gina Kim Portfolio"
+  description="Gina Kim — Scenic Designer based in Orange County, California."
+  hideHeader={true}
+  bodyClass="bg-[#0b0b0c] text-[#f3f1ed]"
+>
+  <header class="sticky top-0 z-20 border-b border-[#f3f1ed]/15 bg-[#0b0b0c]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8">
+      <a
+        href="/"
+        class="flex items-baseline gap-3 rounded-none text-[#f3f1ed] transition-opacity hover:opacity-75"
+      >
+        <span class="text-sm font-semibold uppercase tracking-wide">Gina Kim</span>
+        <span class="hidden font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55 sm:inline">
+          Scenic Designer
+        </span>
+      </a>
+
+      <nav aria-label="Main">
+        <ul class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
+          <li>
+            <a href="/#work" class="rounded-none transition-colors hover:text-[#f3f1ed]">
+              Work
+            </a>
+          </li>
+          <li>
+            <a href="/#about" class="rounded-none transition-colors hover:text-[#f3f1ed]">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="/resume" class="rounded-none transition-colors hover:text-[#f3f1ed]">
+              Resume
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bg-[#0b0b0c] text-[#f3f1ed]">
+    {
+      featuredProject && (
+        <section
+          aria-label="Featured stage plate"
+          class="mx-auto max-w-7xl px-5 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12"
+        >
+          <a
+            href={`/work/${featuredProject.data.slug}`}
+            class="block overflow-hidden rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]"
+          >
+            <img
+              src={featuredProject.data.coverImage.src}
+              alt={featuredProject.data.coverImage.alt}
+              width={featuredProject.data.coverImage.width}
+              height={featuredProject.data.coverImage.height}
+              loading="eager"
+              fetchpriority="high"
+              class="block h-auto w-full rounded-none object-contain"
+            />
+          </a>
+          <p class="mt-3 border-t border-[#f3f1ed]/15 pt-3 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
+            {featuredProject.data.title} &middot; {featuredVenue} &middot; {featuredYear}
+          </p>
+        </section>
+      )
+    }
+
+    <section
+      id="work"
+      aria-labelledby="work-heading"
+      class="mx-auto max-w-7xl scroll-mt-16 px-5 pb-24 md:px-8"
+    >
+      <div class="mb-6 flex items-baseline justify-between border-b border-[#f3f1ed]/15 pb-3">
+        <h1
+          id="work-heading"
+          class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60"
+        >
+          Selected Work
+        </h1>
+        <p
+          data-production-count
+          class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60"
+        >
+          {totalFormatted} Productions
+        </p>
+      </div>
+
+      <nav aria-label="Filter productions by category" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-[#f3f1ed]/15">
+        {
+          categoryTabs.map((tab) => {
+            const isDefault = tab.id === 'all';
+            return (
+              <a
+                href={tab.href}
+                data-category-tab
+                data-category={tab.id}
+                aria-pressed={isDefault ? 'true' : 'false'}
+                class:list={[
+                  'rounded-none border-b pb-3 font-mono text-xs uppercase tracking-wider transition-colors',
+                  isDefault
+                    ? 'border-white text-[#f3f1ed]'
+                    : 'border-transparent text-[#8c8984] hover:text-[#f3f1ed]',
+                ]}
+              >
+                {tab.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <div class="flex flex-col lg:flex-row lg:items-start lg:gap-12">
+        <div class="w-full lg:w-5/12">
+          <ol class="divide-y divide-[#f3f1ed]/15 border-b border-[#f3f1ed]/15">
+            {
+              projects.map((project, index) => {
+                const { title, slug, date, category, role } = project.data;
+                const rowNumber = String(index + 1).padStart(2, '0');
+                const venue = role ?? formatCategoryLabel(category);
+                const year = date.slice(0, 4);
+                const isFirst = index === 0;
+
+                return (
+                  <li data-production-item data-category={category}>
+                    <a
+                      href={`/work/${slug}`}
+                      data-production-row
+                      data-category={category}
+                      data-index={index}
+                      data-active={isFirst ? 'true' : 'false'}
+                      class="group block rounded-none px-2 py-7 transition-colors hover:bg-[#f3f1ed]/[0.04] focus-visible:bg-[#f3f1ed]/[0.04] data-[active=true]:bg-[#f3f1ed]/[0.05] md:px-3 md:py-8"
+                    >
+                      <div class="flex items-baseline justify-between gap-4">
+                        <span
+                          data-row-counter
+                          class="font-mono text-xs tabular-nums tracking-wider text-[#f3f1ed]/50 transition-colors group-hover:text-[#f3f1ed] group-data-[active=true]:text-[#f3f1ed]"
+                        >
+                          {rowNumber} / {totalFormatted}
+                        </span>
+                        <time
+                          datetime={date}
+                          class="font-mono text-xs tabular-nums text-[#f3f1ed]/55"
+                        >
+                          {year}
+                        </time>
+                      </div>
+
+                      <div class="mt-2.5 flex flex-col gap-1">
+                        <span class="display-condensed text-xl font-semibold tracking-tight text-[#f3f1ed] transition-transform duration-300 group-hover:translate-x-1 md:text-2xl">
+                          {title}
+                        </span>
+                        <span class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">
+                          {venue}
+                        </span>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ol>
+        </div>
+
+        <aside class="hidden lg:sticky lg:top-24 lg:block lg:w-7/12 lg:self-start">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]">
+            {
+              projects.map((project, index) => {
+                const { coverImage, slug } = project.data;
+                const isFirst = index === 0;
+                const isAboveFold = index < 4;
+
+                return (
+                  <a
+                    href={`/work/${slug}`}
+                    data-preview-item
+                    data-index={index}
+                    data-active={isFirst ? 'true' : 'false'}
+                    aria-hidden={isFirst ? 'false' : 'true'}
+                    tabindex={isFirst ? 0 : -1}
+                    class:list={[
+                      'absolute inset-0 flex items-center justify-center p-4 transition-opacity duration-300',
+                      isFirst ? 'opacity-100' : 'pointer-events-none opacity-0',
+                    ]}
+                  >
+                    <img
+                      src={coverImage.src}
+                      alt={coverImage.alt}
+                      width={coverImage.width}
+                      height={coverImage.height}
+                      loading={isAboveFold ? 'eager' : 'lazy'}
+                      fetchpriority={isAboveFold ? 'high' : undefined}
+                      decoding={isAboveFold ? undefined : 'async'}
+                      class="h-auto max-h-full w-auto max-w-full rounded-none object-contain"
+                    />
+                  </a>
+                );
+              })
+            }
+          </div>
+
+          {
+            projects[0] && (
+              <div
+                data-preview-meta
+                class="mt-3 flex items-baseline justify-between gap-4 border-t border-[#f3f1ed]/15 pt-3 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60"
+              >
+                <span data-preview-title class="truncate text-[#f3f1ed]">
+                  01 / {totalFormatted} — {projects[0].data.title}
+                </span>
+                <span data-preview-year class="shrink-0 tabular-nums">
+                  {projects[0].data.date.slice(0, 4)}
+                </span>
+              </div>
+            )
+          }
+        </aside>
+      </div>
+    </section>
+
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      class="scroll-mt-16 border-t border-[#f3f1ed]/15"
+    >
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+        <h2
+          id="about-heading"
+          class="display-condensed text-3xl font-semibold tracking-tight text-[#f3f1ed] md:col-span-4 md:text-5xl"
+        >
+          About me
+        </h2>
+        <div class="flex flex-col gap-10 md:col-span-8">
+          <div class="flex max-w-2xl flex-col gap-4 text-pretty text-lg leading-relaxed">
+            <p class="text-[#f3f1ed]">
+              Gina Kim is a versatile and bilingual Marketing Specialist who has experience managing
+              advertisement campaigns and special events. Utilizing her extensive knowledge of
+              branding and computer rendering, she is dedicated to designing memorable experiences
+              for consumers online and in-person.
+            </p>
+            <p class="text-[#f3f1ed]/65">
+              Over the years, her interest in visual conceptualization and passion for graphic
+              design eventually led her to pursue a career in Visual Communications. She ultimately
+              aspires to be a Set and Production Designer.
+            </p>
+          </div>
+          <dl class="grid gap-x-8 gap-y-6 border-t border-[#f3f1ed]/15 pt-8 sm:grid-cols-2">
+            {
+              credits.map((credit) => (
+                <div class="flex flex-col gap-1">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">
+                    {credit.label}
+                  </dt>
+                  <dd class="leading-relaxed text-[#f3f1ed]">{credit.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <a
+            href="mailto:designergkim@gmail.com"
+            class="w-fit rounded-none border-b-2 border-[#f3f1ed] pb-1 text-xl font-semibold text-[#f3f1ed] transition-colors hover:border-[#f3f1ed]/60 hover:text-[#f3f1ed]/75 md:text-2xl"
+          >
+            designergkim@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[data-category-tab]'));
+      const items = Array.from(document.querySelectorAll('[data-production-item]'));
+      const rows = Array.from(document.querySelectorAll('[data-production-row]'));
+      const previews = Array.from(document.querySelectorAll('[data-preview-item]'));
+      const metaTitle = document.querySelector('[data-preview-title]');
+      const metaYear = document.querySelector('[data-preview-year]');
+      const countEl = document.querySelector('[data-production-count]');
+      if (!rows.length || !previews.length) return;
+
+      const validCategories = new Set(tabs.map((t) => t.getAttribute('data-category')));
+
+      const getVisibleRows = () =>
+        rows.filter((row) => !row.closest('[data-production-item]')?.hidden);
+
+      const setActive = (targetIndex) => {
+        for (const row of rows) {
+          const isMatch = row.getAttribute('data-index') === targetIndex;
+          row.setAttribute('data-active', String(isMatch));
+        }
+
+        for (const preview of previews) {
+          const isMatch = preview.getAttribute('data-index') === targetIndex;
+          preview.setAttribute('data-active', String(isMatch));
+          preview.setAttribute('aria-hidden', String(!isMatch));
+          preview.setAttribute('tabindex', isMatch ? '0' : '-1');
+          preview.classList.toggle('opacity-100', isMatch);
+          preview.classList.toggle('opacity-0', !isMatch);
+          preview.classList.toggle('pointer-events-none', !isMatch);
+        }
+
+        const visibleRows = getVisibleRows();
+        const activeRow = rows.find((r) => r.getAttribute('data-index') === targetIndex);
+        if (activeRow && metaTitle && metaYear) {
+          const visiblePos = Math.max(0, visibleRows.indexOf(activeRow)) + 1;
+          const totalPadded = String(visibleRows.length).padStart(2, '0');
+          const posPadded = String(visiblePos).padStart(2, '0');
+          const spans = activeRow.querySelectorAll('span');
+          const titleText = spans[1]?.textContent?.trim() ?? '';
+          const yearText = activeRow.querySelector('time')?.textContent?.trim() ?? '';
+          metaTitle.textContent = `${posPadded} / ${totalPadded} — ${titleText}`;
+          metaYear.textContent = yearText;
+        }
+      };
+
+      const applyCategory = (rawCategory, syncUrl) => {
+        const category = rawCategory && validCategories.has(rawCategory) ? rawCategory : 'all';
+
+        for (const item of items) {
+          const matches = category === 'all' || item.getAttribute('data-category') === category;
+          item.hidden = !matches;
+        }
+
+        const visibleRows = getVisibleRows();
+        const visibleTotal = String(visibleRows.length).padStart(2, '0');
+
+        visibleRows.forEach((row, idx) => {
+          const counter = row.querySelector('[data-row-counter]');
+          if (counter) {
+            counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${visibleTotal}`;
+          }
+        });
+
+        if (countEl) {
+          countEl.textContent = `${visibleTotal} ${visibleRows.length === 1 ? 'Production' : 'Productions'}`;
+        }
+
+        for (const tab of tabs) {
+          const isActive = tab.getAttribute('data-category') === category;
+          tab.setAttribute('aria-pressed', String(isActive));
+          tab.classList.toggle('border-white', isActive);
+          tab.classList.toggle('text-[#f3f1ed]', isActive);
+          tab.classList.toggle('border-transparent', !isActive);
+          tab.classList.toggle('text-[#8c8984]', !isActive);
+          tab.classList.toggle('hover:text-[#f3f1ed]', !isActive);
+        }
+
+        const firstVisibleIndex = visibleRows[0]?.getAttribute('data-index');
+        if (firstVisibleIndex !== undefined && firstVisibleIndex !== null) {
+          setActive(firstVisibleIndex);
+        }
+
+        if (syncUrl) {
+          const url = new URL(window.location.href);
+          if (category === 'all') {
+            url.searchParams.delete('category');
+          } else {
+            url.searchParams.set('category', category);
+          }
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      };
+
+      const initialCategory = new URLSearchParams(window.location.search).get('category');
+      if (initialCategory) {
+        applyCategory(initialCategory, false);
+      }
+
+      for (const tab of tabs) {
+        tab.addEventListener('click', (event) => {
+          event.preventDefault();
+          const targetCategory = tab.getAttribute('data-category') || 'all';
+          applyCategory(targetCategory, true);
+        });
+      }
+
+      for (const row of rows) {
+        const index = row.getAttribute('data-index');
+        if (index === null) continue;
+        row.addEventListener('mouseenter', () => setActive(index));
+        row.addEventListener('focusin', () => setActive(index));
+      }
+
+      window.addEventListener('popstate', () => {
+        const current = new URLSearchParams(window.location.search).get('category');
+        applyCategory(current, false);
+      });
+    })();
+  </script>
+</BaseLayout>

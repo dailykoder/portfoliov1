@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="563" viewBox="0 0 900 563" fill="none">
+  <rect width="900" height="563" fill="#141416"/>
+  <rect x="32" y="32" width="836" height="499" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="32" y1="463" x2="868" y2="463" stroke="#3F3F46" stroke-width="1"/>
+  <path d="M90 360 Q450 110 810 360" stroke="#E4E4E7" stroke-width="2"/><path d="M90 390 Q450 160 810 390" stroke="#71717A" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="56" y="508" fill="#F3F1ED" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="2">DANCE-DESIGN / TIDAL SCRIM (900x563)</text>
+</svg>

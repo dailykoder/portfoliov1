@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" fill="none">
+  <rect width="900" height="600" fill="#141416"/>
+  <rect x="32" y="32" width="836" height="536" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="32" y1="500" x2="868" y2="500" stroke="#3F3F46" stroke-width="1"/>
+  <polygon points="150,470 280,140 620,140 750,470" stroke="#E4E4E7" stroke-width="1.5"/><line x1="280" y1="140" x2="280" y2="470" stroke="#71717A" stroke-width="1" stroke-dasharray="4 6"/><line x1="620" y1="140" x2="620" y2="470" stroke="#71717A" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="56" y="545" fill="#F3F1ED" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="2">SET-DESIGN / CHERRY ORCHARD (900x600)</text>
+</svg>

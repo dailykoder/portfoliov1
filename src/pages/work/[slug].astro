@@ -1,0 +1,214 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryLightbox from '../../components/GalleryLightbox';
+import { formatCategoryLabel, getSortedProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, category, summary, role, timeline, tools, gallery } = entry.data;
+const categoryLabel = formatCategoryLabel(category);
+
+const allSorted = await getSortedProjects();
+const currentIdx = allSorted.findIndex((p) => p.data.slug === entry.data.slug);
+const prevProject = currentIdx > 0 ? allSorted[currentIdx - 1] : null;
+const nextProject =
+  currentIdx >= 0 && currentIdx < allSorted.length - 1 ? allSorted[currentIdx + 1] : null;
+
+const heroPlate = gallery[0];
+const contactSheet = gallery.slice(1);
+const lightboxSlides = gallery.map((item, idx) => ({
+  ...item,
+  caption: item.caption
+    ? `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.caption}`
+    : `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.alt}`,
+}));
+---
+
+<BaseLayout
+  title={`${title} — Gina Kim`}
+  description={summary}
+  bodyClass="bg-[#0b0b0c] text-[#f3f1ed]"
+>
+  <main class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-20">
+    <div class="mb-10 border-b border-[#f3f1ed]/15 pb-8">
+      <a
+        href="/#work"
+        class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60 transition-colors hover:text-[#f3f1ed]"
+      >
+        &larr; Back to Work
+      </a>
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">
+            {categoryLabel} &middot; {date}
+          </p>
+          <h1 class="display-condensed mt-3 text-balance text-4xl font-semibold leading-[0.98] tracking-tight text-[#f3f1ed] md:text-6xl">
+            {title}
+          </h1>
+          <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-[#f3f1ed]/75">
+            {summary}
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#f3f1ed]/15 pt-6 text-sm lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+          {
+            role && (
+              <div>
+                <dt class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">Role</dt>
+                <dd class="mt-1 text-[#f3f1ed]">{role}</dd>
+              </div>
+            )
+          }
+          {
+            timeline && (
+              <div>
+                <dt class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">
+                  Timeline
+                </dt>
+                <dd class="mt-1 text-[#f3f1ed]">{timeline}</dd>
+              </div>
+            )
+          }
+          <div class="col-span-2">
+            <dt class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">
+              Materials &amp; Tools
+            </dt>
+            <dd class="mt-1 flex flex-wrap gap-2">
+              {
+                tools.map((tool) => (
+                  <span class="rounded-none border border-[#f3f1ed]/20 px-2 py-0.5 font-mono text-xs text-[#f3f1ed]/85">
+                    {tool}
+                  </span>
+                ))
+              }
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <article class="prose-editorial mb-12 max-w-2xl space-y-4 text-base leading-relaxed text-[#f3f1ed]/80 [&_h2]:mt-8 [&_h2]:font-mono [&_h2]:text-xs [&_h2]:uppercase [&_h2]:tracking-wider [&_h2]:text-[#f3f1ed]/55">
+      <Content />
+    </article>
+
+    {
+      heroPlate && (
+        <section aria-label="Featured stage plate" class="mb-12">
+          <figure class="rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]">
+            <button
+              type="button"
+              data-gallery-trigger
+              data-index={0}
+              aria-label={`Open figure 01 of ${gallery.length} in fullscreen lightbox`}
+              class="block w-full cursor-zoom-in rounded-none focus-visible:outline-2"
+            >
+              <img
+                src={heroPlate.src}
+                alt={heroPlate.alt}
+                width={heroPlate.width}
+                height={heroPlate.height}
+                loading="eager"
+                fetchpriority="high"
+                class="block h-auto w-full rounded-none object-contain"
+              />
+            </button>
+            <figcaption class="border-t border-[#f3f1ed]/15 px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
+              FIG. 01{heroPlate.caption ? ` — ${heroPlate.caption}` : ''}
+            </figcaption>
+          </figure>
+        </section>
+      )
+    }
+
+    {
+      contactSheet.length > 0 && (
+        <section aria-label="Contact sheet gallery">
+          <div class="mb-5 flex items-baseline justify-between border-b border-[#f3f1ed]/15 pb-3">
+            <h2 class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">
+              Contact Sheet
+            </h2>
+            <p class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60 tabular-nums">
+              {String(gallery.length).padStart(2, '0')} Plates
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {
+              contactSheet.map((item, idx) => {
+                const figIndex = idx + 1;
+                const figLabel = `FIG. ${String(figIndex + 1).padStart(2, '0')}`;
+                return (
+                  <figure class="flex flex-col rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]">
+                    <button
+                      type="button"
+                      data-gallery-trigger
+                      data-index={figIndex}
+                      aria-label={`Open ${figLabel} of ${gallery.length} in fullscreen lightbox`}
+                      class="flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-none p-3 transition-colors hover:bg-[#f3f1ed]/[0.03] focus-visible:outline-2"
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        width={item.width}
+                        height={item.height}
+                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        decoding={idx < 3 ? undefined : 'async'}
+                        class="h-auto max-h-full w-auto max-w-full rounded-none object-contain"
+                      />
+                    </button>
+                    <figcaption class="border-t border-[#f3f1ed]/15 px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
+                      <span>{figLabel}</span>
+                      {item.caption && (
+                        <span class="text-[#f3f1ed]/45"> — {item.caption}</span>
+                      )}
+                    </figcaption>
+                  </figure>
+                );
+              })
+            }
+          </div>
+        </section>
+      )
+    }
+
+    <nav
+      aria-label="Adjacent productions"
+      class="mt-16 flex flex-col justify-between gap-4 border-t border-[#f3f1ed]/15 pt-8 sm:flex-row sm:items-center"
+    >
+      {
+        prevProject ? (
+          <a
+            href={`/work/${prevProject.data.slug}`}
+            class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed]"
+          >
+            &larr; {prevProject.data.title}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        nextProject && (
+          <a
+            href={`/work/${nextProject.data.slug}`}
+            class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed]"
+          >
+            {nextProject.data.title} &rarr;
+          </a>
+        )
+      }
+    </nav>
+  </main>
+
+  <GalleryLightbox client:idle slides={lightboxSlides} />
+</BaseLayout>

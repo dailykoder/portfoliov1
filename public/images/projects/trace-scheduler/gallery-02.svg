@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" fill="#F4F4F5"/>
+  <rect x="48" y="48" width="1504" height="904" stroke="#D4D4D8" stroke-width="1.5"/>
+  <rect x="160" y="220" width="380" height="440" stroke="#18181B" stroke-width="2"/>
+  <rect x="610" y="220" width="380" height="440" stroke="#18181B" stroke-width="2"/>
+  <rect x="1060" y="220" width="380" height="440" stroke="#18181B" stroke-width="2"/>
+  <text x="80" y="896" fill="#18181B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" letter-spacing="3">TRACE SCHEDULER / WORKER QUEUE (1600x1000)</text>
+</svg>
