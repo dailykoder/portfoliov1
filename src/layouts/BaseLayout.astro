@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   hideHeader?: boolean;
   bodyClass?: string;
+  ogImage?: string;
+  canonicalPath?: string;
 }
 
 const {
@@ -15,7 +17,13 @@ const {
   description = 'Gina Kim — Scenic Designer based in Orange County, California.',
   hideHeader = false,
   bodyClass = 'bg-background text-foreground',
+  ogImage,
+  canonicalPath,
 } = Astro.props;
+
+const canonicalUrl = canonicalPath
+  ? new URL(canonicalPath, Astro.site ?? Astro.url).toString()
+  : undefined;
 ---
 
 <!doctype html>
@@ -26,6 +34,12 @@ const {
     <meta name="theme-color" content="#0b0b0c" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

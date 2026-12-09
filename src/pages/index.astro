@@ -46,6 +46,8 @@ const credits = [
   description="Gina Kim — Scenic Designer based in Orange County, California."
   hideHeader={true}
   bodyClass="bg-[#0b0b0c] text-[#f3f1ed]"
+  ogImage={featuredProject?.data.coverImage.src}
+  canonicalPath="/"
 >
   <header class="sticky top-0 z-20 border-b border-[#f3f1ed]/15 bg-[#0b0b0c]/95 backdrop-blur">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8">
@@ -129,7 +131,10 @@ const credits = [
         </p>
       </div>
 
-      <nav aria-label="Filter productions by category" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-[#f3f1ed]/15">
+      <nav
+        aria-label="Filter productions by category"
+        class="mb-8 flex flex-nowrap gap-x-6 gap-y-2 overflow-x-auto whitespace-nowrap border-b border-[#f3f1ed]/15 md:flex-wrap"
+      >
         {
           categoryTabs.map((tab) => {
             const isDefault = tab.id === 'all';
@@ -140,7 +145,7 @@ const credits = [
                 data-category={tab.id}
                 aria-pressed={isDefault ? 'true' : 'false'}
                 class:list={[
-                  'rounded-none border-b pb-3 font-mono text-xs uppercase tracking-wider transition-colors',
+                  'rounded-none border-b pb-3 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]',
                   isDefault
                     ? 'border-white text-[#f3f1ed]'
                     : 'border-transparent text-[#8c8984] hover:text-[#f3f1ed]',
@@ -211,7 +216,6 @@ const credits = [
               projects.map((project, index) => {
                 const { coverImage, slug } = project.data;
                 const isFirst = index === 0;
-                const isAboveFold = index < 4;
 
                 return (
                   <a
@@ -231,9 +235,9 @@ const credits = [
                       alt={coverImage.alt}
                       width={coverImage.width}
                       height={coverImage.height}
-                      loading={isAboveFold ? 'eager' : 'lazy'}
-                      fetchpriority={isAboveFold ? 'high' : undefined}
-                      decoding={isAboveFold ? undefined : 'async'}
+                      loading={isFirst ? 'eager' : 'lazy'}
+                      fetchpriority={isFirst ? 'high' : undefined}
+                      decoding={isFirst ? undefined : 'async'}
                       class="h-auto max-h-full w-auto max-w-full rounded-none object-contain"
                     />
                   </a>

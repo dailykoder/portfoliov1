@@ -15,6 +15,7 @@ interface GalleryLightboxProps {
 export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -72,6 +73,17 @@ export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
         goNext();
+      } else if (event.key === 'Tab') {
+        const focusable = Array.from(
+          dialogRef.current?.querySelectorAll<HTMLButtonElement>('[data-lightbox-control]') ?? [],
+        );
+        if (focusable.length === 0) return;
+        event.preventDefault();
+        const currentIndex = focusable.indexOf(document.activeElement as HTMLButtonElement);
+        const nextIndex = event.shiftKey
+          ? (currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1)
+          : (currentIndex + 1) % focusable.length;
+        focusable[nextIndex]?.focus();
       }
     };
 
@@ -94,6 +106,7 @@ export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Gallery image ${activeIndex + 1} of ${slides.length}`}
@@ -121,6 +134,7 @@ export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
             <>
               <button
                 type="button"
+                data-lightbox-control
                 onClick={goPrev}
                 aria-label="Previous image"
                 className="rounded-none border border-[#f3f1ed]/20 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed]"
@@ -129,6 +143,7 @@ export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
               </button>
               <button
                 type="button"
+                data-lightbox-control
                 onClick={goNext}
                 aria-label="Next image"
                 className="rounded-none border border-[#f3f1ed]/20 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed]"
@@ -140,6 +155,7 @@ export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
           <button
             ref={closeBtnRef}
             type="button"
+            data-lightbox-control
             onClick={close}
             aria-label="Close lightbox"
             className="rounded-none border border-[#f3f1ed]/30 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[#f3f1ed] transition-colors hover:bg-[#f3f1ed] hover:text-[#0b0b0c]"

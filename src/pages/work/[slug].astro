@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryLightbox from '../../components/GalleryLightbox';
-import { formatCategoryLabel, getSortedProjects } from '../../lib/projects';
+import { formatCategoryLabel } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
@@ -12,21 +12,54 @@ export async function getStaticPaths() {
   }));
 }
 
+function optimizeCloudinary(url: string, maxWidth: number): string {
+  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return url;
+  }
+  return url.replace('/image/upload/', `/image/upload/w_${maxWidth},c_limit,q_auto,f_auto/`);
+}
+
+function scaledDims(url: string, width: number, height: number, maxWidth: number) {
+  if (!url.includes('res.cloudinary.com') || width <= maxWidth) {
+    return { width, height };
+  }
+  return {
+    width: maxWidth,
+    height: Math.max(1, Math.round((height * maxWidth) / width)),
+  };
+}
+
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, date, category, summary, role, timeline, tools, gallery } = entry.data;
+const { title, date, category, summary, role, timeline, tools, coverImage, gallery } = entry.data;
 const categoryLabel = formatCategoryLabel(category);
 
-const allSorted = await getSortedProjects();
+const allSorted = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 const currentIdx = allSorted.findIndex((p) => p.data.slug === entry.data.slug);
 const prevProject = currentIdx > 0 ? allSorted[currentIdx - 1] : null;
 const nextProject =
   currentIdx >= 0 && currentIdx < allSorted.length - 1 ? allSorted[currentIdx + 1] : null;
 
-const heroPlate = gallery[0];
-const contactSheet = gallery.slice(1);
+const heroPlate = gallery[0]
+  ? {
+      ...gallery[0],
+      src: optimizeCloudinary(gallery[0].src, 1800),
+      ...scaledDims(gallery[0].src, gallery[0].width, gallery[0].height, 1800),
+    }
+  : undefined;
+
+const contactSheet = gallery.slice(1).map((item) => ({
+  ...item,
+  src: optimizeCloudinary(item.src, 900),
+  ...scaledDims(item.src, item.width, item.height, 900),
+}));
+
 const lightboxSlides = gallery.map((item, idx) => ({
   ...item,
+  src: optimizeCloudinary(item.src, 1800),
+  ...scaledDims(item.src, item.width, item.height, 1800),
   caption: item.caption
     ? `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.caption}`
     : `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.alt}`,
@@ -37,6 +70,8 @@ const lightboxSlides = gallery.map((item, idx) => ({
   title={`${title} — Gina Kim`}
   description={summary}
   bodyClass="bg-[#0b0b0c] text-[#f3f1ed]"
+  ogImage={coverImage.src}
+  canonicalPath={`/work/${entry.data.slug}`}
 >
   <main class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-20">
     <div class="mb-10 border-b border-[#f3f1ed]/15 pb-8">
@@ -162,7 +197,7 @@ const lightboxSlides = gallery.map((item, idx) => ({
                         width={item.width}
                         height={item.height}
                         loading={idx < 3 ? 'eager' : 'lazy'}
-                        decoding={idx < 3 ? undefined : 'async'}
+                        decoding="async"
                         class="h-auto max-h-full w-auto max-w-full rounded-none object-contain"
                       />
                     </button>
@@ -189,7 +224,7 @@ const lightboxSlides = gallery.map((item, idx) => ({
         prevProject ? (
           <a
             href={`/work/${prevProject.data.slug}`}
-            class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed]"
+            class="rounded-none font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
           >
             &larr; {prevProject.data.title}
           </a>
@@ -201,7 +236,7 @@ const lightboxSlides = gallery.map((item, idx) => ({
         nextProject && (
           <a
             href={`/work/${nextProject.data.slug}`}
-            class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed]"
+            class="rounded-none font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
           >
             {nextProject.data.title} &rarr;
           </a>
