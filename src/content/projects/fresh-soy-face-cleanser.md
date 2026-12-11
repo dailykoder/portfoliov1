@@ -1,5 +1,5 @@
 ---
-order: 18
+order: 21
 title: "Fresh Soy Face Cleanser"
 slug: "fresh-soy-face-cleanser"
 date: "2021-01"

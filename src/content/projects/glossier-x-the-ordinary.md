@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 14
 title: "Glossier x The Ordinary: The \"Face to Face\" Experience"
 slug: "glossier-x-the-ordinary"
 date: "2025-10"

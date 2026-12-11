@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 12
 title: "Astrology"
 slug: "astrology-window-installation"
 date: "2021-08"

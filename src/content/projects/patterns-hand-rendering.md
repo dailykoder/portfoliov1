@@ -1,5 +1,5 @@
 ---
-order: 13
+order: 16
 title: "Patterns"
 slug: "patterns-hand-rendering"
 date: "2021-05"

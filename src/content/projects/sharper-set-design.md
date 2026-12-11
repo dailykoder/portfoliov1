@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 8
 title: "Script: \"Sharper\""
 slug: "sharper-set-design"
 date: "2024-05"

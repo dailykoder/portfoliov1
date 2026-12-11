@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 7
 title: "School Projects"
 slug: "school-projects"
 date: "2024-09"

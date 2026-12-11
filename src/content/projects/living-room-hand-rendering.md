@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 15
 title: "Living Room"
 slug: "living-room-hand-rendering"
 date: "2021-06"

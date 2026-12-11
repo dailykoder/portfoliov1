@@ -1,5 +1,5 @@
 ---
-order: 15
+order: 18
 title: "Glossier PR Campaign"
 slug: "glossier-pr-campaign"
 date: "2021-04"

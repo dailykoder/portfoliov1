@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 5
 title: "The Magic Flute"
 slug: "the-magic-flute"
 date: "2025-03"

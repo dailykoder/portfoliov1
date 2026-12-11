@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 9
 title: "TV Pilot Script: \"The Book of Enchantment\""
 slug: "the-book-of-enchantment"
 date: "2024-04"

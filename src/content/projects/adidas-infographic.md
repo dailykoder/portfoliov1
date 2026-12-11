@@ -1,5 +1,5 @@
 ---
-order: 16
+order: 19
 title: "adidas Infographic"
 slug: "adidas-infographic"
 date: "2021-03"

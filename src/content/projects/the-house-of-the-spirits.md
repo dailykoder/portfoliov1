@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 3
 title: "The House of the Spirits"
 slug: "the-house-of-the-spirits"
 date: "2025-11"

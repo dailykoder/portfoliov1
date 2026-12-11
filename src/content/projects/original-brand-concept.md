@@ -1,5 +1,5 @@
 ---
-order: 14
+order: 17
 title: "Original Brand Concept"
 slug: "original-brand-concept"
 date: "2025-01"

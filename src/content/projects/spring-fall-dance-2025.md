@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 4
 title: "Spring/Fall Dance 2025"
 slug: "spring-fall-dance-2025"
 date: "2025-05"
