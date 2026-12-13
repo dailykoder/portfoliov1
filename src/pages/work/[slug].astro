@@ -42,21 +42,46 @@ const prevProject = currentIdx > 0 ? allSorted[currentIdx - 1] : null;
 const nextProject =
   currentIdx >= 0 && currentIdx < allSorted.length - 1 ? allSorted[currentIdx + 1] : null;
 
-const heroPlate = gallery[0]
+const isDraftingItem = (item: { src: string; caption?: string }) =>
+  /drafting/i.test(item.caption ?? '') || /drafting/i.test(item.src);
+
+const isModelItem = (item: { src: string; caption?: string }) =>
+  /model/i.test(item.caption ?? '') || /\/models?\//i.test(item.src);
+
+const draftingItems = gallery.filter((item) => isDraftingItem(item));
+const modelItems = gallery.filter((item) => !isDraftingItem(item) && isModelItem(item));
+const productionItems = gallery.filter((item) => !isDraftingItem(item) && !isModelItem(item));
+
+// Contact-sheet & lightbox order: Drafting -> Models -> Production (plus uncategorized)
+const orderedGallery = [...draftingItems, ...modelItems, ...productionItems];
+
+// Hero plate: prefer Production image, else first non-drafting image, else coverImage
+const heroSource =
+  productionItems.find(
+    (item) => /production/i.test(item.caption ?? '') || /production/i.test(item.src),
+  ) ??
+  productionItems[0] ??
+  orderedGallery.find((item) => !isDraftingItem(item)) ??
+  coverImage;
+
+const heroIndexInGallery = orderedGallery.indexOf(heroSource);
+const heroTriggerIndex = heroIndexInGallery >= 0 ? heroIndexInGallery : 0;
+
+const heroPlate = heroSource
   ? {
-      ...gallery[0],
-      src: optimizeCloudinary(gallery[0].src, 1800),
-      ...scaledDims(gallery[0].src, gallery[0].width, gallery[0].height, 1800),
+      ...heroSource,
+      src: optimizeCloudinary(heroSource.src, 1800),
+      ...scaledDims(heroSource.src, heroSource.width, heroSource.height, 1800),
     }
   : undefined;
 
-const contactSheet = gallery.slice(1).map((item) => ({
+const contactSheet = orderedGallery.map((item) => ({
   ...item,
   src: optimizeCloudinary(item.src, 900),
   ...scaledDims(item.src, item.width, item.height, 900),
 }));
 
-const lightboxSlides = gallery.map((item, idx) => ({
+const lightboxSlides = orderedGallery.map((item, idx) => ({
   ...item,
   src: optimizeCloudinary(item.src, 1800),
   ...scaledDims(item.src, item.width, item.height, 1800),
@@ -143,8 +168,8 @@ const lightboxSlides = gallery.map((item, idx) => ({
             <button
               type="button"
               data-gallery-trigger
-              data-index={0}
-              aria-label={`Open figure 01 of ${gallery.length} in fullscreen lightbox`}
+              data-index={heroTriggerIndex}
+              aria-label={`Open figure ${String(heroTriggerIndex + 1).padStart(2, '0')} of ${orderedGallery.length} in fullscreen lightbox`}
               class="block w-full cursor-zoom-in rounded-none focus-visible:outline-2"
             >
               <img
@@ -158,7 +183,9 @@ const lightboxSlides = gallery.map((item, idx) => ({
               />
             </button>
             <figcaption class="border-t border-[#f3f1ed]/15 px-4 py-3 font-serif text-sm text-[#f3f1ed]/80">
-              <span class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">FIG. 01</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">
+                FIG. {String(heroTriggerIndex + 1).padStart(2, '0')}
+              </span>
               {heroPlate.caption && <span> — {heroPlate.caption}</span>}
             </figcaption>
           </figure>
@@ -174,22 +201,21 @@ const lightboxSlides = gallery.map((item, idx) => ({
               Contact Sheet
             </h2>
             <p class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60 tabular-nums">
-              {String(gallery.length).padStart(2, '0')} Plates
+              {String(orderedGallery.length).padStart(2, '0')} Plates
             </p>
           </div>
 
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {
               contactSheet.map((item, idx) => {
-                const figIndex = idx + 1;
-                const figLabel = `FIG. ${String(figIndex + 1).padStart(2, '0')}`;
+                const figLabel = `FIG. ${String(idx + 1).padStart(2, '0')}`;
                 return (
                   <figure class="flex flex-col rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]">
                     <button
                       type="button"
                       data-gallery-trigger
-                      data-index={figIndex}
-                      aria-label={`Open ${figLabel} of ${gallery.length} in fullscreen lightbox`}
+                      data-index={idx}
+                      aria-label={`Open ${figLabel} of ${orderedGallery.length} in fullscreen lightbox`}
                       class="flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-none p-3 transition-colors hover:bg-[#f3f1ed]/[0.03] focus-visible:outline-2"
                     >
                       <img

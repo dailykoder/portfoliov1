@@ -197,10 +197,40 @@ gallery:
     height: 2500
     alt: "In The Heights — Production Stage Photograph 36"
     caption: "Production"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/GROUND_PLAN_bh5bfs.jpg"
+    width: 10800
+    height: 7200
+    alt: "In The Heights — GROUND PLAN"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/STOOP_DRAFTING_chq0gp.jpg"
+    width: 5400
+    height: 3600
+    alt: "In The Heights — STOOP DRAFTING"
+    caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956836/In%20The%20Heights/Drafting/BODEGA_DRAFTING_j4ewms.jpg"
     width: 5400
     height: 3600
     alt: "In The Heights — BODEGA DRAFTING"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956834/In%20The%20Heights/Drafting/SALON_DRAFTING_ylmxey.jpg"
+    width: 5400
+    height: 3600
+    alt: "In The Heights — SALON DRAFTING"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/CAR_SERVICE_DRAFTING_ojs3rm.jpg"
+    width: 5400
+    height: 3600
+    alt: "In The Heights — CAR SERVICE DRAFTING"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956833/In%20The%20Heights/Drafting/GW_BRIDGE_DRAFTING_rgyfgr.jpg"
+    width: 5400
+    height: 3600
+    alt: "In The Heights — GW BRIDGE DRAFTING"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956839/In%20The%20Heights/Drafting/STOOP_PAINT_ELEVATION_nxx0zt.jpg"
+    width: 3300
+    height: 5100
+    alt: "In The Heights — STOOP PAINT ELEVATION"
     caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/BODEGA_PAINT_ELEVATION_1_pyrqkh.jpg"
     width: 3300
@@ -212,50 +242,20 @@ gallery:
     height: 5100
     alt: "In The Heights — BODEGA PAINT ELEVATION 2"
     caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/CAR_SERVICE_DRAFTING_ojs3rm.jpg"
-    width: 5400
-    height: 3600
-    alt: "In The Heights — CAR SERVICE DRAFTING"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956840/In%20The%20Heights/Drafting/SALON_PAINT_ELEVATION_lmyxqb.jpg"
+    width: 3300
+    height: 5100
+    alt: "In The Heights — SALON PAINT ELEVATION"
     caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956836/In%20The%20Heights/Drafting/CAR_SERVICE_PAINT_ELEVATION_rualqg.jpg"
     width: 3300
     height: 5100
     alt: "In The Heights — CAR SERVICE PAINT ELEVATION"
     caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/GROUND_PLAN_bh5bfs.jpg"
-    width: 10800
-    height: 7200
-    alt: "In The Heights — GROUND PLAN"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956833/In%20The%20Heights/Drafting/GW_BRIDGE_DRAFTING_rgyfgr.jpg"
-    width: 5400
-    height: 3600
-    alt: "In The Heights — GW BRIDGE DRAFTING"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956834/In%20The%20Heights/Drafting/SALON_DRAFTING_ylmxey.jpg"
-    width: 5400
-    height: 3600
-    alt: "In The Heights — SALON DRAFTING"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956840/In%20The%20Heights/Drafting/SALON_PAINT_ELEVATION_lmyxqb.jpg"
-    width: 3300
-    height: 5100
-    alt: "In The Heights — SALON PAINT ELEVATION"
-    caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956835/In%20The%20Heights/Drafting/SIGNAGE_PAINT_ELEVATION_fiutcd.jpg"
     width: 3300
     height: 5100
     alt: "In The Heights — SIGNAGE PAINT ELEVATION"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956842/In%20The%20Heights/Drafting/STOOP_DRAFTING_chq0gp.jpg"
-    width: 5400
-    height: 3600
-    alt: "In The Heights — STOOP DRAFTING"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956839/In%20The%20Heights/Drafting/STOOP_PAINT_ELEVATION_nxx0zt.jpg"
-    width: 3300
-    height: 5100
-    alt: "In The Heights — STOOP PAINT ELEVATION"
     caption: "Drafting"
 ---
 
