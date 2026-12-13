@@ -178,15 +178,30 @@ gallery:
     height: 6048
     alt: "Once Upon A Mattress — Scale Model Study 6"
     caption: "Models"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957652/Once%20Upon%20A%20Mattress/Drafting/BACK_WALL_DRAFTING_q7ij3y.jpg"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957650/Once%20Upon%20A%20Mattress/Drafting/GROUND_PLAN_d2l2gz.jpg"
     width: 10800
     height: 7200
-    alt: "Once Upon A Mattress — BACK WALL DRAFTING"
+    alt: "Once Upon A Mattress — GROUND PLAN"
     caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957657/Once%20Upon%20A%20Mattress/Drafting/CENTERLINE_SECTION_e9btki.jpg"
     width: 10800
     height: 7200
     alt: "Once Upon A Mattress — CENTERLINE SECTION"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957652/Once%20Upon%20A%20Mattress/Drafting/TOWER_DRAFTING_zopkxy.jpg"
+    width: 10800
+    height: 7200
+    alt: "Once Upon A Mattress — TOWER DRAFTING"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957652/Once%20Upon%20A%20Mattress/Drafting/BACK_WALL_DRAFTING_q7ij3y.jpg"
+    width: 10800
+    height: 7200
+    alt: "Once Upon A Mattress — BACK WALL DRAFTING"
+    caption: "Drafting"
+  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957650/Once%20Upon%20A%20Mattress/Drafting/MANHOLE_DRAFTING_moca4w.jpg"
+    width: 10800
+    height: 7200
+    alt: "Once Upon A Mattress — MANHOLE DRAFTING"
     caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957647/Once%20Upon%20A%20Mattress/Drafting/CORRIDOR_PAINT_ELEVATION_fuuar4.jpg"
     width: 5100
@@ -197,16 +212,6 @@ gallery:
     width: 5100
     height: 3300
     alt: "Once Upon A Mattress — GAME SHOW PAINT ELEVATION"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957650/Once%20Upon%20A%20Mattress/Drafting/GROUND_PLAN_d2l2gz.jpg"
-    width: 10800
-    height: 7200
-    alt: "Once Upon A Mattress — GROUND PLAN"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957650/Once%20Upon%20A%20Mattress/Drafting/MANHOLE_DRAFTING_moca4w.jpg"
-    width: 10800
-    height: 7200
-    alt: "Once Upon A Mattress — MANHOLE DRAFTING"
     caption: "Drafting"
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957644/Once%20Upon%20A%20Mattress/Drafting/PLATFORM_PAINT_ELEVATION_jbc4b0.jpg"
     width: 5100
@@ -222,11 +227,6 @@ gallery:
     width: 5100
     height: 3300
     alt: "Once Upon A Mattress — SIGN 2 PAINT ELEVATION"
-    caption: "Drafting"
-  - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957652/Once%20Upon%20A%20Mattress/Drafting/TOWER_DRAFTING_zopkxy.jpg"
-    width: 10800
-    height: 7200
-    alt: "Once Upon A Mattress — TOWER DRAFTING"
     caption: "Drafting"
 ---
 
