@@ -12,10 +12,10 @@ tools:
   - "Prismacolor Marker"
   - "Pen"
 coverImage:
-  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/77dfdf42-fdf0-4ef9-aaee-6d2dbeee0a44_rw_600.jpg?h=4a091d79ce4109d0472092e581c16084"
+  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/d8f3faf2-ae63-4b75-a881-99f44ce7790a_rw_600.jpg?h=520b2b496b39ebb30bec692c35bf28e1"
   width: 600
   height: 463
-  alt: "Hand-rendered living room interior concept in Prismacolor marker and pen"
+  alt: "Living Room Rendering 2"
 gallery:
   - src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/77dfdf42-fdf0-4ef9-aaee-6d2dbeee0a44_rw_600.jpg?h=4a091d79ce4109d0472092e581c16084"
     width: 600

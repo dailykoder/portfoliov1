@@ -12,10 +12,10 @@ tools:
   - "Scenic Design Assistance"
   - "VectorWorks"
 coverImage:
-  src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1796956813/Assistant/But%20You%20Could%20Have%20Held%20My%20Hand/2C5A7313_copjm2.jpg"
+  src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1796956812/Assistant/But%20You%20Could%20Have%20Held%20My%20Hand/L1590974_xy0gro.jpg"
   width: 900
   height: 600
-  alt: "But You Could Have Held My Hand — Wide production stage photograph at CSU Fullerton"
+  alt: "But You Could Have Held My Hand — Production Stage Photograph 12"
 gallery:
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796956813/Assistant/But%20You%20Could%20Have%20Held%20My%20Hand/2C5A7313_copjm2.jpg"
     width: 3000

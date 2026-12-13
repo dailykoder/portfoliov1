@@ -11,10 +11,10 @@ timeline: "Spring 2025"
 tools:
   - "Vectorworks"
 coverImage:
-  src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1765790168/The%20Magic%20Flute/Production%20Photos/IMG_1257_s46kul.jpg"
+  src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1765790214/The%20Magic%20Flute/Production%20Photos/_DSC0778_lbn1hc.jpg"
   width: 900
-  height: 675
-  alt: "Stage photo of The Magic Flute at CSU Fullerton"
+  height: 596
+  alt: "Model Image 1"
 gallery:
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1765790188/The%20Magic%20Flute/Production%20Photos/IMG_0795_wggqvt.jpg"
     width: 5712

@@ -13,10 +13,10 @@ tools:
   - "Scale Model"
   - "Paint Elevations"
 coverImage:
-  src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1796957708/Once%20Upon%20A%20Mattress/Production/aMAT_0609_copy_xyl00e.jpg"
+  src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1796957704/Once%20Upon%20A%20Mattress/Production/aMAT_4568_copy_hqr5cf.jpg"
   width: 900
   height: 600
-  alt: "Once Upon A Mattress — Wide production stage photograph at CSU Fullerton"
+  alt: "Once Upon A Mattress — Production Stage Photograph 21"
 gallery:
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1796957708/Once%20Upon%20A%20Mattress/Production/aMAT_0609_copy_xyl00e.jpg"
     width: 5568

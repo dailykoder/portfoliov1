@@ -12,10 +12,10 @@ tools:
   - "Sketchup"
   - "Adobe Photoshop"
 coverImage:
-  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/05bb0c99-63ed-4e5d-b131-6a2b2c94592a_rw_1920.jpg?h=51287d0eabf42ced280ceba44e00ca96"
+  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/24158fde-e882-4017-a662-6463e754a436_rw_3840.jpg?h=74d8fdfc2ad24e358e100d74fc2c5566"
   width: 900
-  height: 696
-  alt: "Digital rendering of Daisy Buchanan's Sitting Room from Great Gatsby (2013)"
+  height: 348
+  alt: "Rendering 15"
 gallery:
   - src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/05bb0c99-63ed-4e5d-b131-6a2b2c94592a_rw_1920.jpg?h=51287d0eabf42ced280ceba44e00ca96"
     width: 1920

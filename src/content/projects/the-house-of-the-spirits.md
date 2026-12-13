@@ -14,7 +14,7 @@ coverImage:
   src: "https://res.cloudinary.com/dm2me9rsd/image/upload/w_900,c_limit,q_auto,f_auto/v1765790242/The%20House%20of%20the%20Spirits/PRODUCTION%20PHOTOS/aaDSCF5731_copy_vznuji.jpg"
   width: 900
   height: 600
-  alt: "Production photo of the stage set for The House of the Spirits at CSU Fullerton"
+  alt: "Production photo of the stage set 1"
 gallery:
   - src: "https://res.cloudinary.com/dm2me9rsd/image/upload/v1765801507/The%20House%20of%20the%20Spirits/DRAFTING%20PHOTOS/Sht-2-Front_House_Wall_csbeg7.jpg"
     width: 5177

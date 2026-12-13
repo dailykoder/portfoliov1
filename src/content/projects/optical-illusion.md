@@ -14,10 +14,10 @@ tools:
   - "Vinyl"
   - "Paint"
 coverImage:
-  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/da2be984-98b1-4224-9e33-22701e9e5956_rw_1920.png?h=a3def0e4c10cb59de9d5217924c93828"
+  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/262e50c6-004c-44b2-9002-e0dcf53bfbd1_rw_1920.jpg?h=79505099d82254dc96bfd1e8c4a6a367"
   width: 900
   height: 1200
-  alt: "Optical Illusion window installation rendering inspired by Alice in Wonderland"
+  alt: "Inspiration: Alice in Wonderland"
 gallery:
   - src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/da2be984-98b1-4224-9e33-22701e9e5956_rw_1920.png?h=a3def0e4c10cb59de9d5217924c93828"
     width: 1800

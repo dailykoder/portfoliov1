@@ -57,11 +57,21 @@ const draftingItems = gallery.filter((item) => isDraftingItem(item));
 const modelItems = gallery.filter((item) => !isDraftingItem(item) && isModelItem(item));
 const productionItems = gallery.filter((item) => !isDraftingItem(item) && !isModelItem(item));
 
+function stripCloudinaryTransform(url: string): string {
+  return url.replace(/\/image\/upload\/[^/]+\/(v\d+\/)/, '/image/upload/$1');
+}
+
 // Contact-sheet & lightbox order: Drafting -> Models -> Production (plus uncategorized)
 const orderedGallery = [...draftingItems, ...modelItems, ...productionItems];
 
-// Hero plate: prefer Production image, else first non-drafting image, else coverImage
+const coverAssetKey = stripCloudinaryTransform(coverImage.src);
+const matchedCoverGalleryItem = orderedGallery.find(
+  (item) => stripCloudinaryTransform(item.src) === coverAssetKey,
+);
+
+// Hero plate: single source of truth from coverImage, falling back to Production / non-drafting
 const heroSource =
+  matchedCoverGalleryItem ??
   productionItems.find(
     (item) => /production/i.test(item.caption ?? '') || /production/i.test(item.src),
   ) ??
@@ -80,11 +90,15 @@ const heroPlate = heroSource
     }
   : undefined;
 
-const contactSheet = orderedGallery.map((item) => ({
-  ...item,
-  src: optimizeCloudinary(item.src, 900),
-  ...scaledDims(item.src, item.width, item.height, 900),
-}));
+// Exclude the selected hero plate from the lower contact-sheet grid to avoid duplicates
+const contactSheet = orderedGallery
+  .map((item, idx) => ({
+    ...item,
+    figIndex: idx,
+    src: optimizeCloudinary(item.src, 900),
+    ...scaledDims(item.src, item.width, item.height, 900),
+  }))
+  .filter((item) => item.figIndex !== heroIndexInGallery);
 
 const lightboxSlides = orderedGallery.map((item, idx) => {
   const isProd = !isDraftingItem(item) && !isModelItem(item);
@@ -217,13 +231,13 @@ const lightboxSlides = orderedGallery.map((item, idx) => {
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {
               contactSheet.map((item, idx) => {
-                const figLabel = `FIG. ${String(idx + 1).padStart(2, '0')}`;
+                const figLabel = `FIG. ${String(item.figIndex + 1).padStart(2, '0')}`;
                 return (
                   <figure class="flex flex-col rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]">
                     <button
                       type="button"
                       data-gallery-trigger
-                      data-index={idx}
+                      data-index={item.figIndex}
                       aria-label={`Open ${figLabel} of ${orderedGallery.length} in fullscreen lightbox`}
                       class="flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-none p-3 transition-colors hover:bg-[#f3f1ed]/[0.03] focus-visible:outline-2"
                     >

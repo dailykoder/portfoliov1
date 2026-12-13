@@ -12,10 +12,10 @@ tools:
   - "Sketchup"
   - "Adobe Photoshop"
 coverImage:
-  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/b938bfaf-fe50-4ea1-b7b6-64a42afcdc48_rw_1920.jpg?h=b659b8f3427f46554da48dbcb2272130"
+  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/1f7c5dd6-aeac-407d-9af7-f44ede3dbd44_rw_1920.jpg?h=896895b7afa0d1d2af8a1caa624ecbfb"
   width: 900
   height: 696
-  alt: "Glossier x The Ordinary experiential retail digital rendering"
+  alt: "Rendering 10"
 gallery:
   - src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/b938bfaf-fe50-4ea1-b7b6-64a42afcdc48_rw_1920.jpg?h=b659b8f3427f46554da48dbcb2272130"
     width: 1920

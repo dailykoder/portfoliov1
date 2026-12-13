@@ -19,10 +19,10 @@ tools:
   - "Paint"
   - "Chain"
 coverImage:
-  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/6e542c9f-c5a6-4eda-ad0e-ed86329bf73c_rw_1920.png?h=23d757cb2c0fc9be4154b4fd17273db7"
+  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/28c5f916-40d3-49a3-8279-ff4c10e70864_rw_1920.jpg?h=5baf2f05de44d631fa472942f289d6b1"
   width: 900
   height: 1200
-  alt: "Astrology zodiac window installation rendering"
+  alt: "Inspiration: Libra"
 gallery:
   - src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/6e542c9f-c5a6-4eda-ad0e-ed86329bf73c_rw_1920.png?h=23d757cb2c0fc9be4154b4fd17273db7"
     width: 1800

@@ -17,10 +17,10 @@ tools:
   - "Resin"
   - "Foil"
 coverImage:
-  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/bfd23547-b05e-4649-8d3d-19b3c94a58a7_rw_3840.jpg?h=218e0fe56f1feb1e0ba265b5e88f361d"
+  src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/3bdccb43-0cd4-45e0-82fd-184f0b8a36a1_rw_1920.jpeg?h=721a518a9b0733dd235d4a248f6b3767"
   width: 900
-  height: 459
-  alt: "Set design model for The Book of Enchantment TV pilot script"
+  height: 1200
+  alt: "The Book of Enchantment model detail 3"
 gallery:
   - src: "https://cdn.myportfolio.com/06e0ed95-634c-4e1a-b024-66d229adfaa4/bfd23547-b05e-4649-8d3d-19b3c94a58a7_rw_3840.jpg?h=218e0fe56f1feb1e0ba265b5e88f361d"
     width: 3840
