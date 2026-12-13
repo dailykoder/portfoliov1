@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryLightbox from '../../components/GalleryLightbox';
 import { formatCategoryLabel } from '../../lib/projects';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
@@ -101,7 +102,7 @@ const lightboxSlides = orderedGallery.map((item, idx) => ({
   <main class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-20">
     <div class="mb-10 border-b border-[#f3f1ed]/15 pb-8">
       <a
-        href="/#work"
+        href={withBase('/#work')}
         class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60 transition-colors hover:text-[#f3f1ed]"
       >
         &larr; Back to Work
@@ -250,7 +251,7 @@ const lightboxSlides = orderedGallery.map((item, idx) => ({
       {
         prevProject ? (
           <a
-            href={`/work/${prevProject.data.slug}`}
+            href={withBase(`/work/${prevProject.data.slug}`)}
             class="rounded-none font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
           >
             &larr; {prevProject.data.title}
@@ -262,7 +263,7 @@ const lightboxSlides = orderedGallery.map((item, idx) => ({
       {
         nextProject && (
           <a
-            href={`/work/${nextProject.data.slug}`}
+            href={withBase(`/work/${nextProject.data.slug}`)}
             class="rounded-none font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70 transition-colors hover:text-[#f3f1ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
           >
             {nextProject.data.title} &rarr;

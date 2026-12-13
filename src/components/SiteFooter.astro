@@ -1,14 +1,21 @@
-<footer id="contact" class="border-t border-border">
-  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 font-mono text-xs uppercase tracking-wider text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
+---
+import { withBase } from '../lib/url';
+---
+
+<footer id="contact" class="border-t border-[#f3f1ed]/15 bg-[#0b0b0c] text-[#f3f1ed]/65">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 font-mono text-xs uppercase tracking-wider md:flex-row md:items-center md:justify-between md:px-8">
     <p>&copy; 2026 Gina Kim</p>
     <div class="flex flex-wrap items-center gap-6">
       <a
         href="mailto:designergkim@gmail.com"
-        class="text-foreground transition-colors hover:text-primary"
+        class="rounded-none border-b border-[#f3f1ed]/35 pb-0.5 text-[#f3f1ed] transition-colors hover:border-[#f3f1ed] hover:text-[#f3f1ed]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
       >
         designergkim@gmail.com
       </a>
-      <a href="/resume" class="transition-colors hover:text-foreground">
+      <a
+        href={withBase('/resume')}
+        class="rounded-none text-[#f3f1ed]/75 transition-colors hover:text-[#f3f1ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
+      >
         Resume
       </a>
     </div>

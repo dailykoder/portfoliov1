@@ -1,16 +1,18 @@
 ---
+import { withBase } from '../lib/url';
+
 const navLinks = [
-  { label: 'Work', href: '/#work' },
-  { label: 'About', href: '/#about' },
-  { label: 'Resume', href: '/resume' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Work', href: withBase('/#work') },
+  { label: 'About', href: withBase('/#about') },
+  { label: 'Resume', href: withBase('/resume') },
+  { label: 'Contact', href: withBase('/#contact') },
 ];
 ---
 
 <header class="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
     <a
-      href="/"
+      href={withBase('/')}
       class="text-sm font-semibold uppercase tracking-wide text-foreground transition-colors hover:text-primary"
     >
       Gina Kim

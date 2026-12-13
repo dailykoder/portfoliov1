@@ -5,6 +5,7 @@ import {
   formatCategoryLabel,
   getCategoriesFromProjects,
 } from '../lib/projects';
+import { withBase } from '../lib/url';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -13,11 +14,11 @@ const categories = getCategoriesFromProjects(projects);
 const totalFormatted = String(projects.length).padStart(2, '0');
 
 const categoryTabs = [
-  { id: 'all', label: 'All', href: '/#work' },
+  { id: 'all', label: 'All', href: withBase('/#work') },
   ...categories.map((cat) => ({
     id: cat.id,
     label: cat.label,
-    href: `/?category=${encodeURIComponent(cat.id)}#work`,
+    href: withBase(`/?category=${encodeURIComponent(cat.id)}#work`),
   })),
 ];
 
@@ -94,7 +95,7 @@ const credits = [
   <header class="sticky top-0 z-20 border-b border-[#f3f1ed]/15 bg-[#0b0b0c]/95 backdrop-blur">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8">
       <a
-        href="/"
+        href={withBase('/')}
         class="flex items-baseline gap-3 rounded-none text-[#f3f1ed] transition-opacity hover:opacity-75"
       >
         <span class="text-sm font-semibold uppercase tracking-wide">Gina Kim</span>
@@ -106,17 +107,17 @@ const credits = [
       <nav aria-label="Main">
         <ul class="flex items-center gap-6 font-serif text-xs uppercase tracking-wider text-[#f3f1ed]/65">
           <li>
-            <a href="/#work" class="rounded-none transition-colors hover:text-[#f3f1ed]">
+            <a href={withBase('/#work')} class="rounded-none transition-colors hover:text-[#f3f1ed]">
               Work
             </a>
           </li>
           <li>
-            <a href="/#about" class="rounded-none transition-colors hover:text-[#f3f1ed]">
+            <a href={withBase('/#about')} class="rounded-none transition-colors hover:text-[#f3f1ed]">
               About
             </a>
           </li>
           <li>
-            <a href="/resume" class="rounded-none transition-colors hover:text-[#f3f1ed]">
+            <a href={withBase('/resume')} class="rounded-none transition-colors hover:text-[#f3f1ed]">
               Resume
             </a>
           </li>
@@ -140,7 +141,7 @@ const credits = [
                 const isFirst = index === 0;
                 return (
                   <a
-                    href={`/work/${slide.slug}`}
+                    href={withBase(`/work/${slide.slug}`)}
                     data-hero-slide
                     data-index={index}
                     aria-hidden={isFirst ? 'false' : 'true'}
@@ -181,7 +182,7 @@ const credits = [
                       ]}
                     >
                       <a
-                        href={`/work/${slide.slug}`}
+                        href={withBase(`/work/${slide.slug}`)}
                         class="font-bold text-[#f3f1ed] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
                       >
                         {slide.title}
@@ -310,7 +311,7 @@ const credits = [
                 return (
                   <li data-production-item data-category={category}>
                     <a
-                      href={`/work/${slug}`}
+                      href={withBase(`/work/${slug}`)}
                       data-production-row
                       data-category={category}
                       data-index={index}
@@ -357,7 +358,7 @@ const credits = [
 
                 return (
                   <a
-                    href={`/work/${slug}`}
+                    href={withBase(`/work/${slug}`)}
                     data-preview-item
                     data-index={index}
                     data-active={isFirst ? 'true' : 'false'}
