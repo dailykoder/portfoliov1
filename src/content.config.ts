@@ -21,6 +21,12 @@ const galleryItemSchema = imageSchema.extend({
   caption: z.string().min(1).optional(),
 });
 
+const creativeTeamMemberSchema = z.object({
+  role: z.string().min(1),
+  names: z.string().min(1),
+  group: z.string().min(1).optional(),
+});
+
 const projects = defineCollection({
   loader: glob({
     pattern: '**/*.md',
@@ -50,6 +56,8 @@ const projects = defineCollection({
     role: z.string().min(1).optional(),
     timeline: z.string().min(1).optional(),
     tools: z.array(z.string().min(1)).min(1),
+    creativeTeam: z.array(creativeTeamMemberSchema).optional(),
+    creativeTeamCols: z.union([z.literal(2), z.literal(3)]).optional(),
     coverImage: coverImageSchema,
     gallery: z.array(galleryItemSchema).min(1),
   }),

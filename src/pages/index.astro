@@ -24,46 +24,45 @@ const categoryTabs = [
 
 const featuredProject = projects.find((p) => p.data.featured) ?? projects[0];
 
+function stripCloudinaryTransform(url: string): string {
+  return url.replace(/\/image\/upload\/[^/]+\/(v\d+\/)/, '/image/upload/$1');
+}
+
 function optimizeHeroUrl(url: string, maxWidth: number): string {
-  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
-    return url;
+  const cleanUrl = stripCloudinaryTransform(url);
+  if (!cleanUrl.includes('res.cloudinary.com') || !cleanUrl.includes('/image/upload/')) {
+    return cleanUrl;
   }
-  return url.replace('/image/upload/', `/image/upload/w_${maxWidth},c_limit,q_auto,f_auto/`);
+  return cleanUrl.replace('/image/upload/', `/image/upload/f_auto,q_auto:best,w_${maxWidth},c_limit/`);
 }
 
 function scaleHeroDims(url: string, width: number, height: number, maxWidth: number) {
-  if (!url.includes('res.cloudinary.com') || width <= maxWidth) {
+  if (!url.includes('res.cloudinary.com')) {
     return { width, height };
   }
+  if (width === maxWidth) return { width, height };
   return {
     width: maxWidth,
     height: Math.max(1, Math.round((height * maxWidth) / width)),
   };
 }
 
-function isNonDrafting(item: { src: string; caption?: string }) {
-  return !/drafting/i.test(item.caption ?? '') && !/drafting/i.test(item.src);
-}
-
 const heroSlides = projects.slice(0, 5).map((project) => {
   const { title, slug, date, category, role, coverImage, gallery } = project.data;
-  const nonDrafting = gallery.filter(isNonDrafting);
-  const productionShot =
-    nonDrafting.find((item) => /^production$/i.test((item.caption ?? '').trim())) ??
-    nonDrafting.find((item) => /production/i.test(item.caption ?? '') || /production/i.test(item.src)) ??
-    nonDrafting[0] ??
-    coverImage;
-
-  const rawSrc = productionShot.src;
-  const dims = scaleHeroDims(rawSrc, productionShot.width, productionShot.height, 1800);
+  const coverKey = stripCloudinaryTransform(coverImage.src);
+  const matchingGalleryItem = gallery.find(
+    (item) => stripCloudinaryTransform(item.src) === coverKey,
+  );
+  const source = matchingGalleryItem ?? coverImage;
+  const dims = scaleHeroDims(source.src, source.width, source.height, 1800);
 
   return {
     title,
     slug,
     venue: role ?? formatCategoryLabel(category),
     year: date.slice(0, 4),
-    src: optimizeHeroUrl(rawSrc, 1800),
-    alt: productionShot.alt,
+    src: optimizeHeroUrl(source.src, 1800),
+    alt: source.alt,
     width: dims.width,
     height: dims.height,
   };
@@ -262,12 +261,6 @@ const credits = [
         >
           Selected Work
         </h1>
-        <p
-          data-production-count
-          class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60"
-        >
-          {totalFormatted} Productions
-        </p>
       </div>
 
       <nav
@@ -547,7 +540,6 @@ const credits = [
       const previews = Array.from(document.querySelectorAll('[data-preview-item]'));
       const metaTitle = document.querySelector('[data-preview-title]');
       const metaYear = document.querySelector('[data-preview-year]');
-      const countEl = document.querySelector('[data-production-count]');
       if (!rows.length || !previews.length) return;
 
       const validCategories = new Set(tabs.map((t) => t.getAttribute('data-category')));
@@ -602,10 +594,6 @@ const credits = [
             counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${visibleTotal}`;
           }
         });
-
-        if (countEl) {
-          countEl.textContent = `${visibleTotal} ${visibleRows.length === 1 ? 'Production' : 'Productions'}`;
-        }
 
         for (const tab of tabs) {
           const isActive = tab.getAttribute('data-category') === category;
