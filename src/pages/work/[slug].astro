@@ -13,11 +13,15 @@ export async function getStaticPaths() {
   }));
 }
 
-function optimizeCloudinary(url: string, maxWidth: number): string {
+function optimizeCloudinary(
+  url: string,
+  maxWidth: number,
+  quality: 'q_auto' | 'q_auto:best' = 'q_auto',
+): string {
   if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
     return url;
   }
-  return url.replace('/image/upload/', `/image/upload/w_${maxWidth},c_limit,q_auto,f_auto/`);
+  return url.replace('/image/upload/', `/image/upload/f_auto,${quality},w_${maxWidth},c_limit/`);
 }
 
 function scaledDims(url: string, width: number, height: number, maxWidth: number) {
@@ -82,14 +86,18 @@ const contactSheet = orderedGallery.map((item) => ({
   ...scaledDims(item.src, item.width, item.height, 900),
 }));
 
-const lightboxSlides = orderedGallery.map((item, idx) => ({
-  ...item,
-  src: optimizeCloudinary(item.src, 1800),
-  ...scaledDims(item.src, item.width, item.height, 1800),
-  caption: item.caption
-    ? `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.caption}`
-    : `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.alt}`,
-}));
+const lightboxSlides = orderedGallery.map((item, idx) => {
+  const isProd = !isDraftingItem(item) && !isModelItem(item);
+  const maxWidth = isProd ? 2800 : 1800;
+  return {
+    ...item,
+    src: optimizeCloudinary(item.src, maxWidth, isProd ? 'q_auto:best' : 'q_auto'),
+    ...scaledDims(item.src, item.width, item.height, maxWidth),
+    caption: item.caption
+      ? `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.caption}`
+      : `FIG. ${String(idx + 1).padStart(2, '0')} — ${item.alt}`,
+  };
+});
 ---
 
 <BaseLayout
