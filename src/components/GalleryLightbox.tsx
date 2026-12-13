@@ -193,7 +193,7 @@ export default function GalleryLightbox({ slides }: GalleryLightboxProps) {
       </div>
 
       <div className="border-t border-[#f3f1ed]/15 px-5 py-3 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/70">
+        <p className="font-serif text-sm text-[#f3f1ed]/85">
           {currentSlide.caption ?? currentSlide.alt}
         </p>
       </div>

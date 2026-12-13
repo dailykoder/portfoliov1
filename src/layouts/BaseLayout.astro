@@ -43,11 +43,11 @@ const canonicalUrl = canonicalPath
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class:list={['flex min-h-screen flex-col font-sans antialiased', bodyClass]}>
+  <body class:list={['flex min-h-screen flex-col font-serif antialiased', bodyClass]}>
     {!hideHeader && <SiteHeader />}
     <div class="flex-1">
       <slot />

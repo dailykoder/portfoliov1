@@ -157,8 +157,9 @@ const lightboxSlides = gallery.map((item, idx) => ({
                 class="block h-auto w-full rounded-none object-contain"
               />
             </button>
-            <figcaption class="border-t border-[#f3f1ed]/15 px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
-              FIG. 01{heroPlate.caption ? ` — ${heroPlate.caption}` : ''}
+            <figcaption class="border-t border-[#f3f1ed]/15 px-4 py-3 font-serif text-sm text-[#f3f1ed]/80">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">FIG. 01</span>
+              {heroPlate.caption && <span> — {heroPlate.caption}</span>}
             </figcaption>
           </figure>
         </section>
@@ -201,10 +202,10 @@ const lightboxSlides = gallery.map((item, idx) => ({
                         class="h-auto max-h-full w-auto max-w-full rounded-none object-contain"
                       />
                     </button>
-                    <figcaption class="border-t border-[#f3f1ed]/15 px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
-                      <span>{figLabel}</span>
+                    <figcaption class="border-t border-[#f3f1ed]/15 px-3 py-2.5 font-serif text-sm text-[#f3f1ed]/80">
+                      <span class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">{figLabel}</span>
                       {item.caption && (
-                        <span class="text-[#f3f1ed]/45"> — {item.caption}</span>
+                        <span class="text-[#f3f1ed]/55"> — {item.caption}</span>
                       )}
                     </figcaption>
                   </figure>

@@ -104,7 +104,7 @@ const credits = [
       </a>
 
       <nav aria-label="Main">
-        <ul class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/65">
+        <ul class="flex items-center gap-6 font-serif text-xs uppercase tracking-wider text-[#f3f1ed]/65">
           <li>
             <a href="/#work" class="rounded-none transition-colors hover:text-[#f3f1ed]">
               Work
@@ -176,17 +176,17 @@ const credits = [
                       data-hero-caption
                       data-index={index}
                       class:list={[
-                        'flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-wider',
+                        'flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-sm',
                         !isFirst && 'hidden',
                       ]}
                     >
                       <a
                         href={`/work/${slide.slug}`}
-                        class="text-[#f3f1ed] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
+                        class="font-bold text-[#f3f1ed] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f1ed]"
                       >
                         {slide.title}
                       </a>
-                      <span class="text-[#f3f1ed]/55">
+                      <span class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">
                         {slide.venue} &middot; {slide.year}
                       </span>
                     </div>
