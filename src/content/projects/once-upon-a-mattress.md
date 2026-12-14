@@ -255,10 +255,6 @@ gallery:
     caption: "Drafting"
 ---
 
-## Production
-
-Scenic Designer — CSU Fullerton.
-
 ## Process & Documentation
 
 Includes full stage production photography, 1/4" scale model studies, and VectorWorks ground plan, centerline section, and paint elevation plates.

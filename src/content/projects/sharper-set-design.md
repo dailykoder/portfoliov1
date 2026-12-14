@@ -6,8 +6,6 @@ date: "2024-05"
 category: "set-design"
 featured: true
 summary: "Feature Film Set Design. Written by Brian Gatewood & Alessandro Tanaka."
-role: "Feature Film Set Design"
-timeline: "Set Design"
 tools:
   - "Polymer Clay"
   - "Metal Wire"

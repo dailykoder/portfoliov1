@@ -6,8 +6,6 @@ date: "2021-08"
 category: "window-installation"
 featured: false
 summary: "Zodiac symbol conceptual design — 1 of 4 windows representing zodiac signs with corresponding color, stone, planet, and element."
-role: "Window Installation · Zodiac Conceptual Design"
-timeline: "Window Installation"
 tools:
   - "Styrofoam Half-Sphere"
   - "Sapphire Stone"

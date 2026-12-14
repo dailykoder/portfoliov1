@@ -5,8 +5,8 @@ slug: "school-projects"
 date: "2024-09"
 category: "csuf"
 featured: false
-summary: "In-class scenic and architectural model projects (2024–Present) at CSU Fullerton."
-role: "In-class Projects · CSU Fullerton"
+summary: "Scenic and architectural model projects (2024–Present) at CSU Fullerton."
+role: "Projects · CSU Fullerton"
 timeline: "2024-Present"
 tools:
   - "Resin"
@@ -116,7 +116,7 @@ gallery:
 
 ## Overview
 
-In-class projects (2024–Present) at CSU Fullerton.
+Projects (2024–Present) at CSU Fullerton.
 
 ## Materials & Fabrication
 

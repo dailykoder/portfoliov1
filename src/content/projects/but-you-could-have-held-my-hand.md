@@ -103,7 +103,3 @@ gallery:
     alt: "But You Could Have Held My Hand — Production Stage Photograph 17"
     caption: "Production"
 ---
-
-## Production
-
-Assistant Scenic Designer — CSU Fullerton.

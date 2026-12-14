@@ -109,12 +109,8 @@ gallery:
     alt: "Model Image 2"
 ---
 
-## Production
-
-Scenic Design Assistant — Spring 2025, CSU Fullerton.
+## Materials & Process
 
 Libretto by Emanuel Schikaneder.
-
-## Materials & Process
 
 Supported scenic drafting in Vectorworks, 3D/scale model fabrication, and on-stage scenic execution.

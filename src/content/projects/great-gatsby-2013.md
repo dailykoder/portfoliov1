@@ -6,8 +6,6 @@ date: "2025-02"
 category: "digital-rendering"
 featured: false
 summary: "Daisy Buchanan's Sitting Room — digital 3D rendering in SketchUp and Adobe Photoshop."
-role: "Digital Rendering"
-timeline: "2025"
 tools:
   - "Sketchup"
   - "Adobe Photoshop"

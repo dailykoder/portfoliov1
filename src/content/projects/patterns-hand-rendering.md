@@ -6,8 +6,6 @@ date: "2021-05"
 category: "hand-rendering"
 featured: false
 summary: "Original Concept — hand-rendered surface and textile patterns in Prismacolor Marker and White Gel Pen."
-role: "Original Concept"
-timeline: "Hand Rendering"
 tools:
   - "Prismacolor Marker"
   - "White Gel Pen"

@@ -6,8 +6,6 @@ date: "2021-02"
 category: "styling"
 featured: false
 summary: "Seasonal editorial styling campaign across Fall (Gentle Monster), Spring (Balenciaga), and Winter (Cartier)."
-role: "Editorial Styling"
-timeline: "Styling"
 tools:
   - "Adobe Photoshop"
   - "InDesign"

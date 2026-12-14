@@ -6,8 +6,6 @@ date: "2021-01"
 category: "styling"
 featured: false
 summary: "Original Concept — product styling and direction for Fresh Soy Face Cleanser."
-role: "Original Concept · Styling"
-timeline: "Styling"
 tools:
   - "Product Styling"
   - "Art Direction"

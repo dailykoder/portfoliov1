@@ -171,12 +171,8 @@ gallery:
     alt: "Production photo of the stage set 14"
 ---
 
-## Production
-
-Scenic Designer — Fall 2025, CSU Fullerton.
+## Materials & Drafting
 
 Script by Caridad Svich.
-
-## Materials & Drafting
 
 Drafted in VectorWorks, including front house wall, back building wall, hanging picture frame, and floor scenery elevations, paint elevations, 1/4" scale model studies, and full production photography.

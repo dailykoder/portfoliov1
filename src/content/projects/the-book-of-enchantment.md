@@ -6,8 +6,6 @@ date: "2024-04"
 category: "set-design"
 featured: true
 summary: "Disney Villains Series Adaptation. Based on the Disney Villains Series of Books by Serena Valentino."
-role: "Disney Villains Series Adaptation"
-timeline: "Set Design"
 tools:
   - "Coffee Grounds"
   - "Polymer Clay"

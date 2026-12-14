@@ -284,10 +284,6 @@ gallery:
     caption: "Drafting"
 ---
 
-## Production
-
-Scenic Designer — CSU Fullerton.
-
 ## Process & Documentation
 
 Includes full stage production photography alongside VectorWorks ground plan, bodega, car service, salon, stoop, GW bridge drafting, and paint elevations.

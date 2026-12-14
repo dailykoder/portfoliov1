@@ -6,8 +6,6 @@ date: "2021-06"
 category: "hand-rendering"
 featured: false
 summary: "Original Concept — hand rendering in Prismacolor Marker and Pen."
-role: "Original Concept"
-timeline: "Hand Rendering"
 tools:
   - "Prismacolor Marker"
   - "Pen"

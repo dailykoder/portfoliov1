@@ -208,12 +208,8 @@ gallery:
     caption: "Fall Dance — Production Image 18"
 ---
 
-## Production
-
-Scenic Co-Designer — 2025, CSU Fullerton.
+## Materials & Drafting
 
 Co-designed with Johnny Corde.
-
-## Materials & Drafting
 
 Includes Spring Dance model studies, arch design, and stage photography alongside Fall Dance VectorWorks drafting plates and production photography.

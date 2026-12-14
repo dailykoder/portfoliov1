@@ -6,8 +6,6 @@ date: "2021-09"
 category: "window-installation"
 featured: false
 summary: "Inspired by Alice in Wonderland (1951), this conceptual design represents a world that seems real but is not."
-role: "Window Installation · Alice in Wonderland (1951)"
-timeline: "Window Installation"
 tools:
   - "Foam Core"
   - "Monofilament"

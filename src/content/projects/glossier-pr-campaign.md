@@ -6,8 +6,6 @@ date: "2021-04"
 category: "branding"
 featured: false
 summary: "Original Concept — PR campaign deck and visual direction created in Adobe Photoshop and Illustrator."
-role: "Original Concept · Branding"
-timeline: "Branding"
 tools:
   - "Adobe Photoshop"
   - "Illustrator"

@@ -6,8 +6,6 @@ date: "2025-10"
 category: "digital-rendering"
 featured: false
 summary: "Original Concept — Scenic Designer, Fall 2025. Modeled in SketchUp and rendered in Adobe Photoshop."
-role: "Scenic Designer · Fall 2025"
-timeline: "Fall 2025"
 tools:
   - "Sketchup"
   - "Adobe Photoshop"

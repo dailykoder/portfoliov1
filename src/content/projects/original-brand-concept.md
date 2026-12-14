@@ -6,8 +6,6 @@ date: "2025-01"
 category: "branding"
 featured: false
 summary: "Original Brand Concept (2025) including identity, retail rendering, and Pet Art Contest & Auction event activation."
-role: "Branding & Event Activation"
-timeline: "2025"
 tools:
   - "Adobe InDesign"
   - "Photoshop"

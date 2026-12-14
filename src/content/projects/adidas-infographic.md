@@ -6,8 +6,6 @@ date: "2021-03"
 category: "branding"
 featured: false
 summary: "Brand infographic designed in Adobe Photoshop and Illustrator."
-role: "Branding · Graphic Design"
-timeline: "Branding"
 tools:
   - "Adobe Photoshop"
   - "Illustrator"

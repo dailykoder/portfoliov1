@@ -6,8 +6,6 @@ date: "2024-03"
 category: "set-design"
 featured: true
 summary: "Conceptual Time-Period Design representing the two timelines of the story: 1920s and modern day."
-role: "Conceptual Time-Period Design"
-timeline: "Set Design"
 tools:
   - "Fairy Light"
   - "Metal Leaf"
