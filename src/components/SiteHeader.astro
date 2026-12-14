@@ -5,30 +5,29 @@ const navLinks = [
   { label: 'Work', href: withBase('/#work') },
   { label: 'About', href: withBase('/#about') },
   { label: 'Resume', href: withBase('/resume') },
-  { label: 'Contact', href: withBase('/#contact') },
 ];
 ---
 
-<header class="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+<header class="sticky top-0 z-20 border-b border-[#f3f1ed]/15 bg-[#0b0b0c]/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8">
     <a
       href={withBase('/')}
-      class="text-lg font-semibold uppercase tracking-wide text-foreground transition-colors hover:text-primary md:text-xl"
+      class="flex items-baseline gap-3 rounded-none text-[#f3f1ed] transition-opacity hover:opacity-75"
     >
-      Gina Kim
+      <span class="text-lg font-semibold uppercase tracking-wide md:text-xl">Gina Kim</span>
+      <span class="hidden font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55 sm:inline">
+        Scenic Designer
+      </span>
     </a>
 
-    <nav aria-label="Main" class="hidden md:block">
-      <ul class="flex items-center gap-6 font-serif text-xs uppercase tracking-wider text-muted-foreground">
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-6 font-serif text-xs uppercase tracking-wider text-[#f3f1ed]/65">
         {
           navLinks.map((item) => (
             <li>
               <a
                 href={item.href}
-                class:list={[
-                  'transition-colors',
-                  item.label === 'Contact' ? 'hover:text-primary' : 'hover:text-foreground',
-                ]}
+                class="rounded-none transition-colors hover:text-[#f3f1ed]"
               >
                 {item.label}
               </a>
@@ -37,63 +36,5 @@ const navLinks = [
         }
       </ul>
     </nav>
-
-    <button
-      type="button"
-      commandfor="mobile-nav-dialog"
-      command="show-modal"
-      aria-label="Open navigation menu"
-      aria-controls="mobile-nav-dialog"
-      class="inline-flex items-center gap-2 rounded-sm border border-border px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-foreground transition-colors hover:border-foreground md:hidden"
-    >
-      Menu
-    </button>
   </div>
-
-  <dialog
-    id="mobile-nav-dialog"
-    aria-label="Mobile navigation"
-    class="mobile-nav-dialog md:hidden"
-  >
-    <div class="flex h-full flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between border-b border-border pb-4">
-          <span class="font-mono text-xs uppercase tracking-wider text-muted-foreground">Navigation</span>
-          <form method="dialog">
-            <button
-              type="submit"
-              commandfor="mobile-nav-dialog"
-              command="close"
-              aria-label="Close navigation menu"
-              class="rounded-sm border border-border px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-foreground transition-colors hover:border-foreground"
-            >
-              Close
-            </button>
-          </form>
-        </div>
-
-        <nav aria-label="Mobile" class="mt-8">
-          <ul class="flex flex-col divide-y divide-border border-y border-border">
-            {
-              navLinks.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="flex items-center justify-between py-4 font-mono text-sm uppercase tracking-wider text-foreground transition-colors hover:text-primary"
-                  >
-                    <span>{item.label}</span>
-                    <span aria-hidden="true" class="text-muted-foreground">-&gt;</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </div>
-
-      <p class="border-t border-border pt-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-        Scenic Design · Visual Concepts · Creative Direction
-      </p>
-    </div>
-  </dialog>
 </header>
