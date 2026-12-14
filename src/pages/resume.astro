@@ -39,7 +39,7 @@ const references = [
         href={withBase('/')}
         class="flex items-baseline gap-3 rounded-none text-[#f3f1ed] transition-opacity hover:opacity-75"
       >
-        <span class="text-sm font-semibold uppercase tracking-wide">Gina Kim</span>
+        <span class="text-lg font-semibold uppercase tracking-wide md:text-xl">Gina Kim</span>
         <span class="hidden font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55 sm:inline">
           Scenic Designer
         </span>
@@ -73,26 +73,27 @@ const references = [
         Resume
       </h1>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-nowrap items-center gap-2 sm:gap-3">
         <a
           href={resumePdfUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-none border border-[#f3f1ed]/25 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed]"
+          class="whitespace-nowrap rounded-none border border-[#f3f1ed]/25 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed] sm:px-4 sm:text-xs"
         >
           View PDF
         </a>
         <a
           href={resumePdfUrl}
           download="Gina_Kim_Resume.pdf"
-          class="rounded-none border border-[#f3f1ed]/25 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed]"
+          class="whitespace-nowrap rounded-none border border-[#f3f1ed]/25 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-[#f3f1ed] transition-colors hover:border-[#f3f1ed] sm:px-4 sm:text-xs"
         >
           Download PDF
         </a>
         <button
+          id="print-resume-pdf"
           type="button"
-          onclick="window.print()"
-          class="rounded-none border border-[#f3f1ed] bg-[#f3f1ed] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#0b0b0c] transition-opacity hover:opacity-85"
+          data-pdf-url={resumePdfUrl}
+          class="whitespace-nowrap rounded-none border border-[#f3f1ed] bg-[#f3f1ed] px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-[#0b0b0c] transition-opacity hover:opacity-85 sm:px-4 sm:text-xs"
         >
           Print PDF
         </button>
@@ -280,6 +281,33 @@ const references = [
       </section>
     </article>
   </main>
+
+  <script is:inline>
+    const printBtn = document.getElementById('print-resume-pdf');
+    printBtn?.addEventListener('click', () => {
+      const pdfUrl = printBtn.getAttribute('data-pdf-url');
+      if (!pdfUrl) return;
+      document.getElementById('pdf-print-frame')?.remove();
+      const frame = document.createElement('iframe');
+      frame.id = 'pdf-print-frame';
+      frame.style.position = 'fixed';
+      frame.style.right = '0';
+      frame.style.bottom = '0';
+      frame.style.width = '0';
+      frame.style.height = '0';
+      frame.style.border = '0';
+      frame.src = pdfUrl;
+      frame.onload = () => {
+        try {
+          frame.contentWindow?.focus();
+          frame.contentWindow?.print();
+        } catch {
+          window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+        }
+      };
+      document.body.appendChild(frame);
+    });
+  </script>
 
   <style>
     @media print {
