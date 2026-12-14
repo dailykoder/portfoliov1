@@ -363,8 +363,10 @@ const credits = [
                     aria-hidden={isFirst ? 'false' : 'true'}
                     tabindex={isFirst ? 0 : -1}
                     class:list={[
-                      'col-start-1 row-start-1 flex flex-col items-center self-start transition-opacity duration-300',
-                      isFirst ? 'opacity-100' : 'pointer-events-none opacity-0',
+                      'col-start-1 row-start-1 flex flex-col items-center self-start',
+                      isFirst
+                        ? 'opacity-100 transition-opacity duration-150'
+                        : 'pointer-events-none opacity-0 transition-none',
                     ]}
                   >
                     <img
@@ -562,9 +564,13 @@ const credits = [
           preview.setAttribute('data-active', String(isMatch));
           preview.setAttribute('aria-hidden', String(!isMatch));
           preview.setAttribute('tabindex', isMatch ? '0' : '-1');
-          preview.classList.toggle('opacity-100', isMatch);
-          preview.classList.toggle('opacity-0', !isMatch);
-          preview.classList.toggle('pointer-events-none', !isMatch);
+          if (isMatch) {
+            preview.classList.remove('opacity-0', 'pointer-events-none', 'transition-none');
+            preview.classList.add('opacity-100', 'transition-opacity', 'duration-150');
+          } else {
+            preview.classList.remove('opacity-100', 'transition-opacity', 'duration-150');
+            preview.classList.add('opacity-0', 'pointer-events-none', 'transition-none');
+          }
         }
 
         const visibleRows = getVisibleRows();
