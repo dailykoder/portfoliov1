@@ -72,12 +72,16 @@ const heroTotalFormatted = String(heroSlides.length).padStart(2, '0');
 const credits = [
   {
     label: 'Disciplines',
-    value: 'Set Design, Visual Concepts, Creative Direction',
+    value: 'Set Design, Visual Communications',
   },
   { label: 'Based', value: 'Orange County, California' },
   {
     label: 'Education',
-    value: 'MFA Theatre Arts, CSU Fullerton · AA Visual Communications, FIDM · BA Economics, UC Riverside',
+    value: [
+      'MFA in Theatre Arts, CSU Fullerton',
+      'AA in Visual Communications, FIDM',
+      'BA in Economics, UC Riverside',
+    ],
   },
   { label: 'Tools', value: 'VectorWorks, SketchUp, Adobe Creative Suite' },
 ];
@@ -412,15 +416,12 @@ const credits = [
         <div class="flex flex-col gap-10 md:col-span-8">
           <div class="flex max-w-2xl flex-col gap-4 text-pretty text-lg leading-relaxed">
             <p class="text-[#f3f1ed]">
-              Gina Kim is a versatile and bilingual Marketing Specialist who has experience managing
-              advertisement campaigns and special events. Utilizing her extensive knowledge of
-              branding and computer rendering, she is dedicated to designing memorable experiences
-              for consumers online and in-person.
-            </p>
-            <p class="text-[#f3f1ed]/65">
-              Over the years, her interest in visual conceptualization and passion for graphic
-              design eventually led her to pursue a career in Visual Communications. She ultimately
-              aspires to be a Set and Production Designer.
+              I am a scenic designer currently pursuing my MFA in Design and Technical Production at
+              California State University, Fullerton. Designing across proscenium and thrust venues,
+              I integrate precise 2D/3D drafting and scale modeling with custom scenic graphics,
+              typography, and hand-painted finishes. From early visual research through paint lab
+              execution, I focus on crafting cohesive, expressive environments that anchor the
+              performance and support the story.
             </p>
           </div>
           <dl class="grid gap-x-8 gap-y-6 border-t border-[#f3f1ed]/15 pt-8 sm:grid-cols-2">
@@ -430,7 +431,17 @@ const credits = [
                   <dt class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/55">
                     {credit.label}
                   </dt>
-                  <dd class="leading-relaxed text-[#f3f1ed]">{credit.value}</dd>
+                  {
+                    Array.isArray(credit.value) ? (
+                      <dd class="flex flex-col gap-1.5 leading-relaxed text-[#f3f1ed]">
+                        {credit.value.map((line) => (
+                          <span>{line}</span>
+                        ))}
+                      </dd>
+                    ) : (
+                      <dd class="leading-relaxed text-[#f3f1ed]">{credit.value}</dd>
+                    )
+                  }
                 </div>
               ))
             }

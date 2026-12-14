@@ -94,7 +94,7 @@ const references = [
           onclick="window.print()"
           class="rounded-none border border-[#f3f1ed] bg-[#f3f1ed] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#0b0b0c] transition-opacity hover:opacity-85"
         >
-          Print / Save PDF
+          Print PDF
         </button>
       </div>
     </div>
@@ -107,8 +107,10 @@ const references = [
         <p class="mt-1 text-sm font-semibold text-[#f3f1ed]/85 print:text-xs">
           Scenic Designer
         </p>
-        <p class="mt-1.5 font-mono text-xs text-[#f3f1ed]/70 print:text-[11px]">
-          ginakimdesign.com &bull; designergkim@gmail.com &bull; (619) 405-9195 &bull; Orange County, California
+        <p class="mt-1.5 flex flex-col items-center gap-0.5 font-mono text-[10.5px] text-[#f3f1ed]/70 sm:flex-row sm:justify-center sm:gap-0 sm:text-xs print:flex-row print:justify-center print:gap-0 print:text-[11px]">
+          <span class="whitespace-nowrap">ginakimdesign.com &bull; designergkim@gmail.com</span>
+          <span class="hidden sm:inline print:inline" aria-hidden="true">&nbsp;&bull;&nbsp;</span>
+          <span class="whitespace-nowrap">(619) 405-9195 &bull; Orange County, California</span>
         </p>
       </header>
 
