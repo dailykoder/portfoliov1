@@ -47,7 +47,7 @@ function scaleHeroDims(url: string, width: number, height: number, maxWidth: num
   };
 }
 
-const heroSlides = projects.slice(0, 5).map((project) => {
+const heroSlides = projects.slice(0, 6).map((project) => {
   const { title, slug, date, category, role, coverImage, gallery } = project.data;
   const coverKey = stripCloudinaryTransform(coverImage.src);
   const matchingGalleryItem = gallery.find(
@@ -347,11 +347,12 @@ const credits = [
         </div>
 
         <aside class="hidden lg:sticky lg:top-24 lg:block lg:w-7/12 lg:self-start">
-          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-none border border-[#f3f1ed]/15 bg-[#0b0b0c]">
+          <div class="grid w-full">
             {
               projects.map((project, index) => {
-                const { coverImage, slug } = project.data;
+                const { coverImage, slug, title, date } = project.data;
                 const isFirst = index === 0;
+                const rowNum = String(index + 1).padStart(2, '0');
 
                 return (
                   <a
@@ -362,7 +363,7 @@ const credits = [
                     aria-hidden={isFirst ? 'false' : 'true'}
                     tabindex={isFirst ? 0 : -1}
                     class:list={[
-                      'absolute inset-0 flex items-center justify-center p-4 transition-opacity duration-300',
+                      'col-start-1 row-start-1 flex flex-col items-center self-start transition-opacity duration-300',
                       isFirst ? 'opacity-100' : 'pointer-events-none opacity-0',
                     ]}
                   >
@@ -374,29 +375,21 @@ const credits = [
                       loading={isFirst ? 'eager' : 'lazy'}
                       fetchpriority={isFirst ? 'high' : undefined}
                       decoding={isFirst ? undefined : 'async'}
-                      class="h-auto max-h-full w-auto max-w-full rounded-none object-contain"
+                      class="h-auto max-h-[68vh] w-auto max-w-full rounded-none object-contain"
                     />
+                    <div class="mt-3 flex w-full items-baseline justify-between gap-4 border-t border-[#f3f1ed]/15 pt-3 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">
+                      <span data-preview-title class="truncate text-[#f3f1ed]">
+                        {rowNum} / {totalFormatted} — {title}
+                      </span>
+                      <span data-preview-year class="shrink-0 tabular-nums">
+                        {date.slice(0, 4)}
+                      </span>
+                    </div>
                   </a>
                 );
               })
             }
           </div>
-
-          {
-            projects[0] && (
-              <div
-                data-preview-meta
-                class="mt-3 flex items-baseline justify-between gap-4 border-t border-[#f3f1ed]/15 pt-3 font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60"
-              >
-                <span data-preview-title class="truncate text-[#f3f1ed]">
-                  01 / {totalFormatted} — {projects[0].data.title}
-                </span>
-                <span data-preview-year class="shrink-0 tabular-nums">
-                  {projects[0].data.date.slice(0, 4)}
-                </span>
-              </div>
-            )
-          }
         </aside>
       </div>
     </section>
@@ -549,8 +542,6 @@ const credits = [
       const items = Array.from(document.querySelectorAll('[data-production-item]'));
       const rows = Array.from(document.querySelectorAll('[data-production-row]'));
       const previews = Array.from(document.querySelectorAll('[data-preview-item]'));
-      const metaTitle = document.querySelector('[data-preview-title]');
-      const metaYear = document.querySelector('[data-preview-year]');
       if (!rows.length || !previews.length) return;
 
       const validCategories = new Set(tabs.map((t) => t.getAttribute('data-category')));
@@ -564,8 +555,10 @@ const credits = [
           row.setAttribute('data-active', String(isMatch));
         }
 
+        let activePreview = null;
         for (const preview of previews) {
           const isMatch = preview.getAttribute('data-index') === targetIndex;
+          if (isMatch) activePreview = preview;
           preview.setAttribute('data-active', String(isMatch));
           preview.setAttribute('aria-hidden', String(!isMatch));
           preview.setAttribute('tabindex', isMatch ? '0' : '-1');
@@ -576,6 +569,8 @@ const credits = [
 
         const visibleRows = getVisibleRows();
         const activeRow = rows.find((r) => r.getAttribute('data-index') === targetIndex);
+        const metaTitle = activePreview?.querySelector('[data-preview-title]');
+        const metaYear = activePreview?.querySelector('[data-preview-year]');
         if (activeRow && metaTitle && metaYear) {
           const visiblePos = Math.max(0, visibleRows.indexOf(activeRow)) + 1;
           const totalPadded = String(visibleRows.length).padStart(2, '0');
