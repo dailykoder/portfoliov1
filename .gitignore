@@ -3,5 +3,8 @@ dist/
 .astro/
 .env
 .env.*
+!.env.example
+.env.local
+*.pem
 .DS_Store
 Thumbs.db

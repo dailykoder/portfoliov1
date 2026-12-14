@@ -21,7 +21,12 @@ function optimizeCloudinary(
   if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
     return url;
   }
-  return url.replace('/image/upload/', `/image/upload/f_auto,${quality},w_${maxWidth},c_limit/`);
+  const isPdf = /\.pdf($|\?)/i.test(url);
+  const pagePrefix = isPdf ? 'pg_1,' : '';
+  return url.replace(
+    '/image/upload/',
+    `/image/upload/${pagePrefix}f_auto,${quality},w_${maxWidth},c_limit/`,
+  );
 }
 
 function scaledDims(url: string, width: number, height: number, maxWidth: number) {
