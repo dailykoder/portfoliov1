@@ -41,6 +41,7 @@ function scaledDims(url: string, width: number, height: number, maxWidth: number
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
 const {
   title,
   date,
@@ -171,7 +172,7 @@ const lightboxSlides = orderedGallery.map((item, idx) => {
 
         <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#f3f1ed]/15 pt-6 text-sm lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
           {
-            !role && !timeline && !(creativeTeam && creativeTeam.length > 0) && (
+            hasBody && !role && !timeline && !(creativeTeam && creativeTeam.length > 0) && (
               <div class="col-span-2">
                 <article class="prose-editorial max-w-prose space-y-3 text-base leading-relaxed text-[#f3f1ed]/80 [&_h2]:font-mono [&_h2]:text-xs [&_h2]:uppercase [&_h2]:tracking-wider [&_h2]:text-[#f3f1ed]/55">
                   <Content />
@@ -269,7 +270,7 @@ const lightboxSlides = orderedGallery.map((item, idx) => {
             }
           </aside>
         </div>
-      ) : (role || timeline) ? (
+      ) : hasBody && (role || timeline) ? (
         <article class="prose-editorial mb-12 max-w-4xl space-y-4 text-base leading-relaxed text-[#f3f1ed]/80 [&_h2]:mt-8 [&_h2]:font-mono [&_h2]:text-xs [&_h2]:uppercase [&_h2]:tracking-wider [&_h2]:text-[#f3f1ed]/55">
           <Content />
         </article>
@@ -313,10 +314,10 @@ const lightboxSlides = orderedGallery.map((item, idx) => {
         <section aria-label="Contact sheet gallery">
           <div class="mb-5 flex items-baseline justify-between border-b border-[#f3f1ed]/15 pb-3">
             <h2 class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60">
-              Contact Sheet
+              Images
             </h2>
             <p class="font-mono text-xs uppercase tracking-wider text-[#f3f1ed]/60 tabular-nums">
-              {String(orderedGallery.length).padStart(2, '0')} Plates
+              {String(orderedGallery.length).padStart(2, '0')} Total
             </p>
           </div>
 

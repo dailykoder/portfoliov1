@@ -6,7 +6,6 @@ date: "2024-09"
 category: "csuf"
 featured: false
 summary: "Scenic and architectural model projects (2024–Present) at CSU Fullerton."
-role: "Projects · CSU Fullerton"
 timeline: "2024-Present"
 tools:
   - "Resin"
@@ -113,11 +112,3 @@ gallery:
     alt: "School Projects — Cocktail Band Working Drawing"
     caption: "Cocktail Band Working Drawing"
 ---
-
-## Overview
-
-Projects (2024–Present) at CSU Fullerton.
-
-## Materials & Fabrication
-
-Fabricated using Resin and 3D Printer across Exterior Model and Interior Model studies.
